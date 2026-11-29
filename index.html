@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkNaki — Smart Business Automation Agency</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --card-dark: rgba(10, 18, 40, 0.82);
+            --card-solid: #091128;
+            --neon-cyan: #38BDF8;
+            --neon-blue: #3B82F6;
+            --neon-border: rgba(56, 189, 248, 0.28);
+            --neon-glow: 0 0 20px rgba(56, 189, 248, 0.14), inset 0 0 12px rgba(56, 189, 248, 0.05);
+            --neon-glow-hover: 0 0 28px rgba(56, 189, 248, 0.35), inset 0 0 16px rgba(56, 189, 248, 0.1);
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --btn-green: #16A34A;
+            --btn-green-hover: #15803D;
+            --btn-red: #DC2626;
+            --btn-red-hover: #B91C1C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        /* Moving Dark Blue Gradient Background */
+        body {
+            background: linear-gradient(-45deg, #030712, #091530, #0E224A, #050B1E, #122B5C);
+            background-size: 400% 400%;
+            animation: gradientFlow 15s ease infinite;
+            color: var(--text-main);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Buttons: Green (Positive) & Red (Secondary/Neutral) */
+        .btn-green {
+            background: var(--btn-green);
+            color: #fff;
+            padding: 11px 22px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14.5px;
+            border: 1px solid rgba(74, 222, 128, 0.45);
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 0 16px rgba(22, 163, 74, 0.35);
+            transition: 0.2s ease;
+        }
+
+        .btn-green:hover {
+            background: var(--btn-green-hover);
+            box-shadow: 0 0 24px rgba(22, 163, 74, 0.65);
+            transform: translateY(-1px);
+        }
+
+        .btn-red {
+            background: var(--btn-red);
+            color: #fff;
+            padding: 11px 22px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14.5px;
+            border: 1px solid rgba(248, 113, 113, 0.45);
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 0 16px rgba(220, 38, 38, 0.3);
+            transition: 0.2s ease;
+        }
+
+        .btn-red:hover {
+            background: var(--btn-red-hover);
+            box-shadow: 0 0 24px rgba(220, 38, 38, 0.6);
+            transform: translateY(-1px);
+        }
+
+        /* Section Pill Tag */
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--neon-cyan);
+            border: 1px solid var(--neon-border);
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.18);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 12.5px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        /* Navbar */
+        header {
+            background: rgba(5, 11, 26, 0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--neon-border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 74px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #E2E8F0;
+            text-decoration: none;
+            font-size: 14.5px;
+            font-weight: 600;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover { color: var(--neon-cyan); }
+
+        /* Services Mega Dropdown */
+        .dropdown { position: relative; }
+        .dropdown-menu {
+            position: absolute;
+            top: 44px;
+            left: -60px;
+            width: 450px;
+            background: #070E24;
+            border: 1px solid var(--neon-cyan);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.7), 0 0 20px rgba(56,189,248,0.2);
+            border-radius: 12px;
+            padding: 16px;
+            display: none;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            z-index: 1100;
+        }
+        .dropdown:hover .dropdown-menu { display: grid; }
+        .drop-item {
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            color: #CBD5E1;
+            display: block;
+            text-decoration: none;
+            transition: 0.15s;
+        }
+        .drop-item:hover {
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--neon-cyan);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lang-toggle {
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .lang-toggle:hover {
+            background: var(--neon-cyan);
+            color: #030712;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 0 50px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            line-height: 1.22;
+            font-weight: 800;
+            max-width: 860px;
+            margin: 0 auto 20px;
+            letter-spacing: -0.6px;
+        }
+
+        .hero h1 span {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 25px rgba(56, 189, 248, 0.45);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.12rem;
+            max-width: 690px;
+            margin: 0 auto 32px;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .hero-subnote {
+            font-size: 13.5px;
+            color: #64748B;
+            margin-bottom: 50px;
+        }
+
+        /* 4-Column Stats Strip */
+        .stats-bar {
+            background: var(--card-dark);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--neon-border);
+            box-shadow: var(--neon-glow);
+            border-radius: 16px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 28px 16px;
+            text-align: center;
+        }
+
+        .stat-col {
+            border-right: 1px solid rgba(56, 189, 248, 0.18);
+            padding: 6px 12px;
+        }
+        .stat-col:last-child { border-right: none; }
+        .stat-col h3 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #FFFFFF;
+            margin-bottom: 4px;
+        }
+        .stat-col p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Free First Step Box */
+        .audit-box {
+            margin: 60px auto;
+            background: var(--card-dark);
+            backdrop-filter: blur(12px);
+            border: 1.5px solid var(--neon-border);
+            box-shadow: var(--neon-glow);
+            border-radius: 18px;
+            padding: 38px;
+            display: grid;
+            grid-template-columns: 1.35fr 0.85fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .audit-left h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .audit-left p {
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            font-size: 15px;
+        }
+
+        .check-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .check-list li {
+            font-size: 14.5px;
+            color: #E2E8F0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .check-list li span.chk {
+            color: var(--neon-cyan);
+            font-weight: 800;
+        }
+
+        .audit-right {
+            background: rgba(5, 11, 26, 0.85);
+            border: 1px solid var(--neon-cyan);
+            box-shadow: 0 0 22px rgba(56, 189, 248, 0.2);
+            border-radius: 14px;
+            padding: 28px 24px;
+            text-align: center;
+        }
+
+        .audit-right small {
+            color: var(--text-muted);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .free-text {
+            font-size: 2.6rem;
+            font-weight: 800;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', sans-serif;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+            line-height: 1.15;
+            margin-bottom: 8px;
+        }
+
+        /* Generic Section Header */
+        .sec-head {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+        .sec-head h2 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        .sec-head h2 span { color: var(--neon-cyan); }
+        .sec-head p {
+            color: var(--text-muted);
+            max-width: 660px;
+            margin: 0 auto;
+            font-size: 15.5px;
+        }
+
+        /* Services Grid */
+        section { padding: 65px 0; }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: var(--card-dark);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--neon-border);
+            box-shadow: var(--neon-glow);
+            border-radius: 14px;
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: 0.25s ease;
+        }
+
+        .card:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: var(--neon-glow-hover);
+            transform: translateY(-4px);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .card-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid var(--neon-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .card-tag {
+            font-size: 11px;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', sans-serif;
+            font-weight: 800;
+            color: var(--neon-cyan);
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid var(--neon-border);
+            padding: 3px 9px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 14.5px;
+            margin-bottom: 20px;
+        }
+
+        .learn-link {
+            color: var(--neon-cyan);
+            font-weight: 700;
+            font-size: 14.5px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+        .learn-link:hover { text-decoration: underline; }
+
+        /* 4-Box Why WorkNaki Strip */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        /* Process Timeline */
+        .process-row {
+            display: grid;
+            grid-template-columns: 1.35fr 0.85fr;
+            gap: 24px;
+            margin-bottom: 22px;
+            align-items: stretch;
+        }
+
+        .phase-badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.14);
+            color: var(--neon-cyan);
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .phase-metrics {
+            background: var(--card-dark);
+            border: 1px solid var(--neon-border);
+            box-shadow: var(--neon-glow);
+            border-radius: 14px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .phase-metrics div:first-child {
+            border-right: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .phase-metrics h4 {
+            font-size: 1.65rem;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', sans-serif;
+            color: var(--neon-cyan);
+            font-weight: 800;
+        }
+
+        .phase-metrics span {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Filterable Projects / Live Prototypes */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .f-btn {
+            background: rgba(10, 18, 40, 0.8);
+            color: #CBD5E1;
+            border: 1px solid var(--neon-border);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .f-btn.active, .f-btn:hover {
+            background: var(--neon-cyan);
+            color: #030712;
+            border-color: var(--neon-cyan);
+        }
+
+        .project-preview {
+            height: 150px;
+            background: linear-gradient(135deg, #060D21, #132C5E);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            border-radius: 10px;
+            margin-bottom: 16px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mini-ui-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .mini-bar {
+            height: 10px;
+            border-radius: 4px;
+            background: rgba(56, 189, 248, 0.22);
+        }
+
+        /* Tech Stack Strip */
+        .tech-strip {
+            background: var(--card-dark);
+            border: 1px solid var(--neon-border);
+            border-radius: 14px;
+            padding: 24px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .tech-logos {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', sans-serif;
+            font-weight: 700;
+            color: #E2E8F0;
+            font-size: 15px;
+        }
+
+        /* Pricing Cards */
+        .price-card {
+            position: relative;
+        }
+        .price-card.popular {
+            border: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.28);
+        }
+        .popular-badge {
+            position: absolute;
+            top: -13px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--neon-cyan);
+            color: #030712;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 3px 14px;
+            border-radius: 50px;
+        }
+        .price-amount {
+            font-size: 2.3rem;
+            font-weight: 800;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', sans-serif;
+            color: #FFFFFF;
+            margin: 12px 0 4px;
+        }
+        .price-amount strike {
+            font-size: 1.15rem;
+            color: #64748B;
+            margin-left: 8px;
+        }
+
+        /* FAQ Accordion */
+        .faq-wrap {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: var(--card-dark);
+            border: 1px solid var(--neon-border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .faq-q {
+            width: 100%;
+            background: none;
+            border: none;
+            color: #FFFFFF;
+            padding: 18px 22px;
+            text-align: left;
+            font-size: 15.5px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            gap: 12px;
+        }
+
+        .faq-a {
+            padding: 0 22px 18px;
+            color: var(--text-muted);
+            font-size: 14.5px;
+            display: none;
+        }
+
+        /* Contact & Booking Grid */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.3fr;
+            gap: 24px;
+        }
+
+        .info-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .mini-info-card {
+            background: var(--card-dark);
+            border: 1px solid var(--neon-border);
+            border-radius: 12px;
+            padding: 16px 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-group.full { grid-column: span 2; }
+
+        .input-group label {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #CBD5E1;
+        }
+
+        .input-group input, .input-group select, .input-group textarea {
+            background: #050B1E;
+            border: 1px solid var(--neon-border);
+            border-radius: 8px;
+            padding: 11px 14px;
+            color: #FFFFFF;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            border-color: var(--neon-cyan);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(3, 7, 18, 0.92);
+            border-top: 1px solid var(--neon-border);
+            padding: 55px 0 28px;
+            margin-top: 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 35px;
+        }
+
+        .footer-col h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 8px; }
+        .footer-col ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .footer-col ul li a:hover { color: var(--neon-cyan); }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(56, 189, 248, 0.15);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 13.5px;
+            color: #64748B;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* SERVICE DETAIL + LIVE DEMO MODAL */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 18, 0.88);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-box {
+            background: #070F26;
+            border: 1.5px solid var(--neon-cyan);
+            box-shadow: 0 0 40px rgba(56, 189, 248, 0.35);
+            border-radius: 16px;
+            max-width: 1060px;
+            width: 100%;
+            max-height: 92vh;
+            overflow-y: auto;
+            padding: 28px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: sticky;
+            top: 0;
+            float: right;
+            z-index: 10;
+        }
+
+        /* Sandbox Inside Modal */
+        .sandbox-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .sb-panel {
+            background: #04091A;
+            border: 1px solid var(--neon-border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .sb-head {
+            background: #0D1B3E;
+            padding: 10px 14px;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--neon-cyan);
+            border-bottom: 1px solid var(--neon-border);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .sb-body { padding: 14px; font-size: 13.5px; }
+
+        .menu-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(56, 189, 248, 0.2);
+        }
+
+        table.gsheet {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+        }
+        table.gsheet th, table.gsheet td {
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            padding: 6px 8px;
+            text-align: left;
+        }
+        table.gsheet th { background: #0D1B3E; color: var(--neon-cyan); }
+
+        @media (max-width: 920px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+            .audit-box, .process-row, .contact-grid, .sandbox-grid { grid-template-columns: 1fr; }
+            .grid-3, .grid-4, .footer-grid { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .input-group.full { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="container nav-inner">
+            <a href="#" style="display:flex; align-items:center; text-decoration:none;">
+                <img src="logo.svg" alt="WorkNaki" height="300">
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#" data-en="Home" data-bn="হোম">Home</a></li>
+                <li class="dropdown">
+                    <a data-en="Services ▾" data-bn="সার্ভিসসমূহ ▾">Services ▾</a>
+                    <div class="dropdown-menu">
+                        <a class="drop-item" onclick="openServiceModal('restaurant')" data-en="🍽️ Restaurant QR Automation" data-bn="🍽️ রেস্টুরেন্ট QR অটোমেশন">🍽️ Restaurant QR Automation</a>
+                        <a class="drop-item" onclick="openServiceModal('salon')" data-en="✂️ Salon & Parlor Booking" data-bn="✂️ সেলুন ও পার্লার বুকিং">✂️ Salon & Parlor Booking</a>
+                        <a class="drop-item" onclick="openServiceModal('seminar')" data-en="🎓 IELTS & Seminar QR Pass" data-bn="🎓 IELTS ও সেমিনার QR পাস">🎓 IELTS & Seminar QR Pass</a>
+                        <a class="drop-item" onclick="openServiceModal('travel')" data-en="✈️ Travel Agency Lead System" data-bn="✈️ ট্রাভেল এজেন্সি লিড সিস্টেম">✈️ Travel Agency Lead System</a>
+                        <a class="drop-item" onclick="openServiceModal('ecommerce')" data-en="🛒 E-Commerce Order Sheet" data-bn="🛒 ই-কমার্স অর্ডার শিট">🛒 E-Commerce Order Sheet</a>
+                        <a class="drop-item" onclick="openServiceModal('custom')" data-en="📊 Custom Sheet Workflow" data-bn="📊 কাস্টম গুগল শিট সিস্টেম">📊 Custom Sheet Workflow</a>
+                    </div>
+                </li>
+                <li><a href="#projects" data-en="Prototypes" data-bn="প্রোটোটাইপ">Prototypes</a></li>
+                <li><a href="#process" data-en="Process" data-bn="কাজের ধাপ">Process</a></li>
+                <li><a href="#pricing" data-en="Pricing" data-bn="প্যাকেজ">Pricing</a></li>
+                <li><a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="lang-toggle" id="langBtn" onclick="toggleLanguage()">বাংলায় দেখুন</button>
+                <a href="#contact" class="btn-green" data-en="Start a Project →" data-bn="প্রজেক্ট শুরু করুন →">Start a Project →</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <span class="pill-badge" data-en="⚡ Smart Business Automation Agency" data-bn="⚡ স্মার্ট বিজনেস অটোমেশন এজেন্সি">⚡ Smart Business Automation Agency</span>
+            <h1 data-en="Less manual work. <span>More time</span> for your customers." data-bn="খাতা-কলমের কাজ কমুক, <span>কাস্টমারের জন্য</span> সময় বাড়ুক।">
+                Less manual work. <span>More time</span> for your customers.
+            </h1>
+            <p data-en="We connect your customer orders, bookings, and daily records with custom landing pages and Google Sheets automation—without expensive monthly software." data-bn="কোনো দামি সফটওয়্যার ছাড়াই কাস্টম ল্যান্ডিং পেজ এবং গুগল শিট অটোমেশনের মাধ্যমে আপনার রেস্টুরেন্ট, সেলুন, কোচিং বা অনলাইন ব্যবসার সব হিসাব ও অর্ডার অটোমেটিক করুন।">
+                We connect your customer orders, bookings, and daily records with custom landing pages and Google Sheets automation—without expensive monthly software.
+            </p>
+
+            <div class="hero-btns">
+                <a href="https://wa.me/8801981515897?text=Hi%20WorkNaki,%20I%20want%20to%20discuss%20automation%20for%20my%20business." target="_blank" class="btn-green" data-en="💬 Discuss my automation" data-bn="💬 হোয়াটসঅ্যাপে কথা বলুন">💬 Discuss my automation</a>
+                <a href="#projects" class="btn-red" data-en="Explore live prototypes →" data-bn="লাইভ প্রোটোটাইপ দেখুন →">Explore live prototypes →</a>
+            </div>
+            <div class="hero-subnote" data-en="Start with a free consultation. Agree on scope and cost before the project begins." data-bn="ফ্রি কনসালটেশন দিয়ে শুরু করুন। কাজ শুরুর আগেই খরচ ও সময় চূড়ান্ত হবে।">
+                Start with a free consultation. Agree on scope and cost before the project begins.
+            </div>
+            <!-- Hero Automation Flow Image -->
+            <div style="max-width: 840px; margin: 28px auto 36px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56, 189, 248, 0.28); box-shadow: 0 0 24px rgba(56, 189, 248, 0.16);">
+                <img src="hero-flow.jpg" alt="WorkNaki Automation Flow" style="width: 100%; height: auto; display: block;">
+            </div>
+
+            <!-- 4-Column Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat-col">
+                    <h3 data-en="25+" data-bn="২৫+">25+</h3>
+                    <p data-en="Systems Built" data-bn="সিস্টেম তৈরি">Systems Built</p>
+                </div>
+                <div class="stat-col">
+                    <h3 data-en="100%" data-bn="১০০%">100%</h3>
+                    <p data-en="Google Sheet Sync" data-bn="গুগল শিট সিঙ্ক">Google Sheet Sync</p>
+                </div>
+                <div class="stat-col">
+                    <h3 data-en="24/7" data-bn="২৪/৭">24/7</h3>
+                    <p data-en="Auto Order Capture" data-bn="অটো অর্ডার গ্রহণ">Auto Order Capture</p>
+                </div>
+                <div class="stat-col">
+                    <h3 data-en="6+" data-bn="৬+">6+</h3>
+                    <p data-en="Industries Served" data-bn="বিজনেস সেক্টর">Industries Served</p>
+                </div>
+            </div>
+
+            <!-- Free First Step Box -->
+            <div class="audit-box" style="text-align: left;">
+                <div class="audit-left">
+                    <span class="pill-badge" data-en="✨ A free first step" data-bn="✨ ফ্রি প্রথম ধাপ">✨ A free first step</span>
+                    <h2 data-en="Choose the right automation. Start with one task." data-bn="সঠিক অটোমেশন বেছে নিন। একটি কাজ দিয়ে শুরু করুন।">Choose the right automation. Start with one task.</h2>
+                    <p data-en="Tell us which repetitive task slows your business down. We will build a custom prototype before you invest in full setup." data-bn="আপনার ব্যবসার কোন কাজটি প্রতিদিন বেশি সময় নষ্ট করছে তা আমাদের বলুন। আমরা আপনার ব্যবসার জন্য একটি কাস্টম প্রোটোটাইপ দেখাবো।">Tell us which repetitive task slows your business down. We will build a custom prototype before you invest in full setup.</p>
+                    <ul class="check-list">
+                        <li><span class="chk">✓</span> <div data-en="Review one bottleneck in your current workflow" data-bn="আপনার বর্তমান কাজের মূল সমস্যাটি যাচাই করা">Review one bottleneck in your current workflow</div></li>
+                        <li><span class="chk">✓</span> <div data-en="Design custom Landing Page + Google Sheet structure" data-bn="কাস্টম ল্যান্ডিং পেজ ও গুগল শিট কাঠামো তৈরি">Design custom Landing Page + Google Sheet structure</div></li>
+                        <li><span class="chk">✓</span> <div data-en="Transparent one-time setup & zero hidden charges" data-bn="স্বচ্ছ সেটআপ খরচ—কোনো গোপন চার্জ নেই">Transparent one-time setup & zero hidden charges</div></li>
+                    </ul>
+                </div>
+                <div class="audit-right">
+                    <small data-en="Automation review & prototype" data-bn="অটোমেশন রিভিউ ও প্রোটোটাইপ">Automation review & prototype</small>
+                    <div class="free-text" data-en="FREE" data-bn="সম্পূর্ণ ফ্রি">FREE</div>
+                    <small style="margin-bottom: 18px;" data-en="No payment or purchase required" data-bn="কোনো অগ্রিম পেমেন্টের প্রয়োজন নেই">No payment or purchase required</small>
+                    <a href="#contact" class="btn-green" style="width:100%;" data-en="Request my free demo →" data-bn="ফ্রি ডেমো রিকোয়েস্ট করুন →">Request my free demo →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <div class="sec-head">
+                <span class="pill-badge" data-en="⚡ What we do" data-bn="⚡ আমাদের সার্ভিসসমূহ">⚡ What we do</span>
+                <h2 data-en="Services that <span>scale with you</span>" data-bn="আপনার ব্যবসার সাথে <span>বেড়ে ওঠা সার্ভিস</span>">Services that <span>scale with you</span></h2>
+                <p data-en="Click on any service card below to test its interactive live prototype and see how data syncs automatically." data-bn="নিচের যেকোনো সার্ভিস কার্ডে ক্লিক করে সরাসরি লাইভ ডেমো টেস্ট করুন এবং দেখুন কীভাবে অটোমেটিক ডাটা সেভ হয়।">Click on any service card below to test its interactive live prototype and see how data syncs automatically.</p>
+            </div>
+
+            <div class="grid-3">
+                <!-- Card 1 -->
+                <div class="card">
+                    <div>
+                        <div class="card-top">
+                            <div class="card-icon">🍽️</div>
+                            <span class="card-tag" data-en="LIVE DEMO READY" data-bn="লাইভ ডেমো রেডি">LIVE DEMO READY</span>
+                        </div>
+                        <h3 data-en="Restaurant QR Order System" data-bn="রেস্টুরেন্ট QR অর্ডার সিস্টেম">Restaurant QR Order System</h3>
+                        <p data-en="Customers scan table QR codes to order food. Orders instantly appear on the Kitchen screen, Owner dashboard, and Google Sheet." data-bn="কাস্টমার টেবিল থেকে QR স্ক্যান করে অর্ডার দিবে। সাথে সাথে কিচেন ড্যাশবোর্ড, মালিকের হিসাব ও গুগল শিটে অর্ডার চলে যাবে।">Customers scan table QR codes to order food. Orders instantly appear on the Kitchen screen, Owner dashboard, and Google Sheet.</p>
+                    </div>
+                    <button class="learn-link" onclick="openServiceModal('restaurant')" data-en="Try Live Demo & Details →" data-bn="লাইভ ডেমো ও বিস্তারিত দেখুন →">Try Live Demo & Details →</button>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card">
+                    <div>
+                        <div class="card-top">
+                            <div class="card-icon">✂️</div>
+                            <span class="card-tag" data-en="BOOKING FLOW" data-bn="বুকিং সিস্টেম">BOOKING FLOW</span>
+                        </div>
+                        <h3 data-en="Salon & Parlor Serial Booking" data-bn="সেলুন সিরিয়াল ও বুকিং অটোমেশন">Salon & Parlor Serial Booking</h3>
+                        <p data-en="Eliminate waiting room crowds. Customers book their service and time slot online, auto-updating your daily serial sheet." data-bn="দোকানে অযথা ভিড় কমান। কাস্টমার অনলাইনে সার্ভিস ও টাইম স্লট বুক করলে মালিকের শিটে অটো সিরিয়াল আপডেট হবে।">Eliminate waiting room crowds. Customers book their service and time slot online, auto-updating your daily serial sheet.</p>
+                    </div>
+                    <button class="learn-link" onclick="openServiceModal('salon')" data-en="View Prototype & Details →" data-bn="প্রোটোটাইপ ও বিস্তারিত দেখুন →">View Prototype & Details →</button>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card">
+                    <div>
+                        <div class="card-top">
+                            <div class="card-icon">🎓</div>
+                            <span class="card-tag" data-en="QR ENTRY PASS" data-bn="QR এন্ট্রি পাস">QR ENTRY PASS</span>
+                        </div>
+                        <h3 data-en="IELTS & Seminar QR Automation" data-bn="IELTS ও সেমিনার QR পাস সিস্টেম">IELTS & Seminar QR Automation</h3>
+                        <p data-en="Automated workshop registration that saves student data to Sheets and generates instant unique QR entry passes & certificates." data-bn="স্টুডেন্টরা অনলাইনে রেজিস্ট্রেশন করলেই ডাটা গুগল শিটে জমা হবে এবং অটোমেটিক ইউনিক QR কোডসহ এন্ট্রি পাস তৈরি হবে।">Automated workshop registration that saves student data to Sheets and generates instant unique QR entry passes & certificates.</p>
+                    </div>
+                    <button class="learn-link" onclick="openServiceModal('seminar')" data-en="View Prototype & Details →" data-bn="প্রোটোটাইপ ও বিস্তারিত দেখুন →">View Prototype & Details →</button>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="card">
+                    <div>
+                        <div class="card-top">
+                            <div class="card-icon">✈️</div>
+                            <span class="card-tag" data-en="LEAD CAPTURE" data-bn="লিড ক্যাপচার">LEAD CAPTURE</span>
+                        </div>
+                        <h3 data-en="Travel Agency Package & Lead Sync" data-bn="ট্রাভেল এজেন্সি প্যাকেজ ও লিড সিঙ্ক">Travel Agency Package & Lead Sync</h3>
+                        <p data-en="High-converting tour landing pages connected to a centralized lead tracker sheet with instant WhatsApp inquiry routing." data-bn="আকর্ষণীয় ট্যুর প্যাকেজ ল্যান্ডিং পেজ থেকে কাস্টমারের তথ্য সরাসরি লিড ট্র্যাকার শিটে জমা হবে এবং হোয়াটসঅ্যাপে নক আসবে।">High-converting tour landing pages connected to a centralized lead tracker sheet with instant WhatsApp inquiry routing.</p>
+                    </div>
+                    <button class="learn-link" onclick="openServiceModal('travel')" data-en="View Prototype & Details →" data-bn="প্রোটোটাইপ ও বিস্তারিত দেখুন →">View Prototype & Details →</button>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="card">
+                    <div>
+                        <div class="card-top">
+                            <div class="card-icon">🛒</div>
+                            <span class="card-tag" data-en="DIRECT ORDER" data-bn="সরাসরি অর্ডার">DIRECT ORDER</span>
+                        </div>
+                        <h3 data-en="E-Commerce Mini Order & Invoice" data-bn="ই-কমার্স মিনি অর্ডার ও ইনভয়েস">E-Commerce Mini Order & Invoice</h3>
+                        <p data-en="Turn Facebook visitors into direct orders without inbox chaos. Automatically log customer addresses, courier status, and revenue." data-bn="ইনবক্সে দামাদামি কমিয়ে কাস্টমারদের সরাসরি অর্ডার পেজে আনুন—ঠিকানা, ডেলিভারি স্ট্যাটাস ও মোট হিসাব থাকবে এক শিটে।">Turn Facebook visitors into direct orders without inbox chaos. Automatically log customer addresses, courier status, and revenue.</p>
+                    </div>
+                    <button class="learn-link" onclick="openServiceModal('ecommerce')" data-en="View Prototype & Details →" data-bn="প্রোটোটাইপ ও বিস্তারিত দেখুন →">View Prototype & Details →</button>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="card">
+                    <div>
+                        <div class="card-top">
+                            <div class="card-icon">📊</div>
+                            <span class="card-tag" data-en="CUSTOM WORKFLOW" data-bn="কাস্টম ওয়ার্কফ্লো">CUSTOM WORKFLOW</span>
+                        </div>
+                        <h3 data-en="Custom Google Sheet Dashboard" data-bn="কাস্টম গুগল শিট ও অ্যাপস স্ক্রিপ্ট">Custom Google Sheet Dashboard</h3>
+                        <p data-en="Need automated daily sales reports, inventory alerts, or custom business forms? We build tailored workflows for any local business." data-bn="দৈনিক সেলস রিপোর্ট, স্টক অ্যালার্ট বা কাস্টম ফর্ম অটোমেশন প্রয়োজন? আপনার ব্যবসার ধরন অনুযায়ী সম্পূর্ণ কাস্টম সিস্টেম তৈরি করা হয়।">Need automated daily sales reports, inventory alerts, or custom business forms? We build tailored workflows for any local business.</p>
+                    </div>
+                    <button class="learn-link" onclick="openServiceModal('custom')" data-en="View Prototype & Details →" data-bn="প্রোটোটাইপ ও বিস্তারিত দেখুন →">View Prototype & Details →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why WorkNaki Strip -->
+    <section>
+        <div class="container">
+            <div class="sec-head">
+                <span class="pill-badge" data-en="★ Why WorkNaki" data-bn="★ কেন WorkNaki সেরা">★ Why WorkNaki</span>
+                <h2 data-en="Built for outcomes, <span>not output</span>" data-bn="কাজের চেয়ে <span>ফলাফলে বিশ্বাসী</span>">Built for outcomes, <span>not output</span></h2>
+                <p data-en="We measure success by the hours and money we save your business—not bloated software features." data-bn="অপ্রয়োজনীয় জটিল ফিচারের বদলে আপনার ব্যবসার কতটুকু সময় ও খরচ বাঁচল—সেটাই আমাদের সফলতা।">We measure success by the hours and money we save your business—not bloated software features.</p>
+            </div>
+
+            <div class="grid-4">
+                <div class="card">
+                    <div class="card-icon" style="margin-bottom:14px;">🏆</div>
+                    <h3 data-en="Zero Software Fee" data-bn="মাসিক সফটওয়্যার ফি নেই">Zero Software Fee</h3>
+                    <p data-en="No expensive monthly SaaS subscriptions. Everything runs cleanly on your own Google account." data-bn="প্রতি মাসে হাজার হাজার টাকা সফটওয়্যার ভাড়া দেওয়ার ঝামেলা নেই। সবকিছু চলবে আপনার নিজের গুগল অ্যাকাউন্টে।">No expensive monthly SaaS subscriptions. Everything runs cleanly on your own Google account.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon" style="margin-bottom:14px;">📈</div>
+                    <h3 data-en="Verified Results" data-bn="নির্ভুল হিসাব ও গতি">Verified Results</h3>
+                    <p data-en="Eliminate manual order mistakes, speed up table turnover, and track every taka in real time." data-bn="অর্ডার নেওয়ার ভুল বন্ধ করুন, দ্রুত সার্ভিস দিন এবং প্রতি টাকার হিসাব রিয়েল-টাইমে ট্র্যাক করুন।">Eliminate manual order mistakes, speed up table turnover, and track every taka in real time.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon" style="margin-bottom:14px;">🎯</div>
+                    <h3 data-en="Prototype First" data-bn="আগে প্রোটোটাইপ দেখুন">Prototype First</h3>
+                    <p data-en="Test a working prototype tailored to your shop before committing to full deployment." data-bn="সম্পূর্ণ সেটআপ নেওয়ার আগেই আপনার দোকানের জন্য বানানো লাইভ প্রোটোটাইপ চালিয়ে যাচাই করে নিন।">Test a working prototype tailored to your shop before committing to full deployment.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon" style="margin-bottom:14px;">⚡</div>
+                    <h3 data-en="48-Hour Launch" data-bn="৪৮ ঘণ্টায় লাইভ সেটআপ">48-Hour Launch</h3>
+                    <p data-en="Rapid setup, custom QR stand designs, and hands-on staff training within 2 days." data-bn="মাত্র ২ দিনের মধ্যে পুরো সিস্টেম সেটআপ, টেবিল QR স্ট্যান্ড ডিজাইন এবং স্টাফ ট্রেনিং সম্পন্ন করা হয়।">Rapid setup, custom QR stand designs, and hands-on staff training within 2 days.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Timeline -->
+    <section id="process">
+        <div class="container">
+            <div class="sec-head">
+                <span class="pill-badge" data-en="⚙ Our development process" data-bn="⚙ আমাদের কাজের প্রক্রিয়া">⚙ Our development process</span>
+                <h2 data-en="From vision to <span>value delivery</span>" data-bn="আইডিয়া থেকে <span>সম্পূর্ণ অটোমেশন</span>">From vision to <span>value delivery</span></h2>
+                <p data-en="A transparent 4-step workflow that takes your business from manual registers to smart automation." data-bn="মাত্র ৪টি সহজ ও স্বচ্ছ ধাপে আপনার ম্যানুয়াল ব্যবসাকে স্মার্ট অটোমেটেড সিস্টেমে রূপান্তর করা হয়।">A transparent 4-step workflow that takes your business from manual registers to smart automation.</p>
+            </div>
+
+            <div class="process-row">
+                <div class="card">
+                    <span class="phase-badge" data-en="PHASE 01" data-bn="ধাপ ০১">PHASE 01</span>
+                    <h3 data-en="Workflow Audit & Planning" data-bn="ব্যবসার ধরন যাচাই ও পরিকল্পনা">Workflow Audit & Planning</h3>
+                    <p data-en="We analyze how you currently take orders, manage bookings, or record daily sales to map out the simplest automation flow." data-bn="আপনি বর্তমানে কীভাবে অর্ডার নিচ্ছেন বা হিসাব রাখছেন তা দেখে সবচেয়ে সহজ অটোমেশন প্ল্যান তৈরি করা হয়।">We analyze how you currently take orders, manage bookings, or record daily sales to map out the simplest automation flow.</p>
+                </div>
+                <div class="phase-metrics">
+                    <div><h4 data-en="1 Day" data-bn="১ দিন">1 Day</h4><span data-en="Audit duration" data-bn="পরিকল্পনার সময়">Audit duration</span></div>
+                    <div><h4 data-en="100%" data-bn="১০০%">100%</h4><span data-en="Clarity on scope" data-bn="স্বচ্ছ ধারণা">Clarity on scope</span></div>
+                </div>
+            </div>
+
+            <div class="process-row">
+                <div class="card">
+                    <span class="phase-badge" data-en="PHASE 02" data-bn="ধাপ ০২">PHASE 02</span>
+                    <h3 data-en="Landing Page & Sheet Architecture" data-bn="ল্যান্ডিং পেজ ও গুগল শিট ডিজাইন">Landing Page & Sheet Architecture</h3>
+                    <p data-en="We build your mobile-first customer landing page and connect it directly to a structured, formula-driven Google Sheet." data-bn="কাস্টমারদের জন্য মোবাইল-ফ্রেন্ডলি ল্যান্ডিং পেজ বানিয়ে সেটিকে অটো-ফর্মুলাযুক্ত গুগল শিটের সাথে যুক্ত করা হয়।">We build your mobile-first customer landing page and connect it directly to a structured, formula-driven Google Sheet.</p>
+                </div>
+                <div class="phase-metrics">
+                    <div><h4 data-en="1-2 Days" data-bn="১-২ দিন">1-2 Days</h4><span data-en="Build time" data-bn="তৈরির সময়">Build time</span></div>
+                    <div><h4 data-en="Mobile" data-bn="মোবাইল">Mobile</h4><span data-en="First UI design" data-bn="ফ্রেন্ডলি ডিজাইন">First UI design</span></div>
+                </div>
+            </div>
+
+            <div class="process-row">
+                <div class="card">
+                    <span class="phase-badge" data-en="PHASE 03" data-bn="ধাপ ০৩">PHASE 03</span>
+                    <h3 data-en="QR Setup & Live Testing" data-bn="QR কোড সেটআপ ও লাইভ টেস্টিং">QR Setup & Live Testing</h3>
+                    <p data-en="We generate print-ready table/counter QR codes and run real-time test orders with your staff to ensure zero friction." data-bn="টেবিল বা কাউন্টারের জন্য প্রিন্ট-রেডি QR কোড তৈরি করে আপনার স্টাফদের সামনে রিয়েল-টাইম টেস্ট অর্ডার চালানো হয়।">We generate print-ready table/counter QR codes and run real-time test orders with your staff to ensure zero friction.</p>
+                </div>
+                <div class="phase-metrics">
+                    <div><h4 data-en="99.9%" data-bn="৯৯.৯%">99.9%</h4><span data-en="Sync reliability" data-bn="নির্ভুল ডাটা সিঙ্ক">Sync reliability</span></div>
+                    <div><h4 data-en="&lt;2s" data-bn="&lt;২ সেকেন্ড">&lt;2s</h4><span data-en="Data sync speed" data-bn="ডাটা যাওয়ার গতি">Data sync speed</span></div>
+                </div>
+            </div>
+
+            <div class="process-row">
+                <div class="card">
+                    <span class="phase-badge" data-en="PHASE 04" data-bn="ধাপ ০৪">PHASE 04</span>
+                    <h3 data-en="Launch & Ongoing Support" data-bn="সিস্টেম চালু ও নিয়মিত সাপোর্ট">Launch & Ongoing Support</h3>
+                    <p data-en="Your system goes live. You get full ownership of your Google Sheet plus dedicated WhatsApp support whenever you need menu updates." data-bn="সিস্টেম লাইভ হওয়ার পর গুগল শিটের সম্পূর্ণ মালিকানা আপনার থাকবে, সাথে মেনু আপডেটের জন্য থাকছে WhatsApp সাপোর্ট।">Your system goes live. You get full ownership of your Google Sheet plus dedicated WhatsApp support whenever you need menu updates.</p>
+                </div>
+                <div class="phase-metrics">
+                    <div><h4 data-en="100%" data-bn="১০০%">100%</h4><span data-en="Data ownership" data-bn="ডাটার মালিকানা">Data ownership</span></div>
+                    <div><h4 data-en="24/7" data-bn="২৪/৭">24/7</h4><span data-en="WhatsApp support" data-bn="হোয়াটসঅ্যাপ সাপোর্ট">WhatsApp support</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filterable Prototypes -->
+    <section id="projects">
+        <div class="container">
+            <div class="sec-head">
+                <span class="pill-badge" data-en="🚀 Interactive Prototypes" data-bn="🚀 লাইভ প্রোটোটাইপ গ্যালারি">🚀 Interactive Prototypes</span>
+                <h2 data-en="Work we’re <span>proud to ship</span>" data-bn="আমাদের তৈরি <span>স্মার্ট প্রোটোটাইপসমূহ</span>">Work we’re <span>proud to ship</span></h2>
+                <p data-en="Filter by industry and click <strong>Launch Live Demo</strong> inside any card to test the system live." data-bn="ক্যাটাগরি অনুযায়ী ফিল্টার করুন এবং যেকোনো কার্ডের বাটনে ক্লিক করে সরাসরি লাইভ ডেমো টেস্ট করুন।">Filter by industry and click <strong>Launch Live Demo</strong> inside any card to test the system live.</p>
+            </div>
+
+            <div class="filter-tabs">
+                <button class="f-btn active" onclick="filterProjects('all', this)" data-en="All" data-bn="সবগুলো">All</button>
+                <button class="f-btn" onclick="filterProjects('restaurant', this)" data-en="Restaurant" data-bn="রেস্টুরেন্ট">Restaurant</button>
+                <button class="f-btn" onclick="filterProjects('booking', this)" data-en="Salon & Events" data-bn="সেলুন ও সেমিনার">Salon & Events</button>
+                <button class="f-btn" onclick="filterProjects('commerce', this)" data-en="Travel & Shop" data-bn="ট্রাভেল ও শপ">Travel & Shop</button>
+            </div>
+
+           <div class="grid-3" id="projectGrid">
+                <!-- Project 1 -->
+                <div class="card project-item" data-cat="restaurant">
+                    <div>
+                        <img src="p1.jpg" alt="4-Panel Restaurant QR Engine" style="width:100%; height:160px; object-fit:cover; border-radius:10px; margin-bottom:16px; border:1px solid rgba(56,189,248,0.28);">
+                        <h3 data-en="4-Panel Restaurant QR Engine" data-bn="৪-প্যানেল রেস্টুরেন্ট QR ইঞ্জিন">4-Panel Restaurant QR Engine</h3>
+                        <p data-en="Live sync between Customer QR Menu, Kitchen Chef Screen, Owner Sales Counter, and Google Sheet." data-bn="কাস্টমার QR মেনু, কিচেন শেফ স্ক্রিন, মালিকের সেলস ড্যাশবোর্ড এবং গুগল শিটের মধ্যে রিয়েল-টাইম সিঙ্ক।">Live sync between Customer QR Menu, Kitchen Chef Screen, Owner Sales Counter, and Google Sheet.</p>
+                    </div>
+                    <button class="btn-green" style="width:100%;" onclick="openServiceModal('restaurant')" data-en="▶ Launch Live Demo" data-bn="▶ লাইভ ডেমো চালান">▶ Launch Live Demo</button>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="card project-item" data-cat="booking">
+                    <div>
+                        <img src="p2.jpg" alt="Seminar & Workshop QR Pass" style="width:100%; height:160px; object-fit:cover; border-radius:10px; margin-bottom:16px; border:1px solid rgba(56,189,248,0.28);">
+                        <h3 data-en="Seminar & Workshop QR Pass" data-bn="সেমিনার ও ওয়ার্কশপ QR পাস">Seminar & Workshop QR Pass</h3>
+                        <p data-en="Automated registration form that logs attendees and generates instant QR-coded entry passes." data-bn="অংশগ্রহণকারীদের তথ্য শিটে সেভ করে সাথে সাথে ইউনিক QR কোডসহ এন্ট্রি পাস তৈরি করার সিস্টেম।">Automated registration form that logs attendees and generates instant QR-coded entry passes.</p>
+                    </div>
+                    <button class="btn-red" style="width:100%;" onclick="openServiceModal('seminar')" data-en="View Case & Demo →" data-bn="বিস্তারিত ও ডেমো দেখুন →">View Case & Demo →</button>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="card project-item" data-cat="booking">
+                    <div>
+                        <img src="p3.jpg" alt="Smart Salon Queue Manager" style="width:100%; height:160px; object-fit:cover; border-radius:10px; margin-bottom:16px; border:1px solid rgba(56,189,248,0.28);">
+                        <h3 data-en="Smart Salon Queue Manager" data-bn="স্মার্ট সেলুন সিরিয়াল ম্যানেজার">Smart Salon Queue Manager</h3>
+                        <p data-en="Mobile booking page for barbershops and parlors with live serial tracking on Google Sheets." data-bn="সেলুন ও পার্লারের কাস্টমারদের অনলাইন টাইম-স্লট বুকিং এবং গুগল শিটে লাইভ সিরিয়াল ট্র্যাকিং।">Mobile booking page for barbershops and parlors with live serial tracking on Google Sheets.</p>
+                    </div>
+                    <button class="btn-red" style="width:100%;" onclick="openServiceModal('salon')" data-en="View Case & Demo →" data-bn="বিস্তারিত ও ডেমো দেখুন →">View Case & Demo →</button>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="card project-item" data-cat="commerce">
+                    <div>
+                        <img src="p4.jpg" alt="Travel Agency Tour Funnel" style="width:100%; height:160px; object-fit:cover; border-radius:10px; margin-bottom:16px; border:1px solid rgba(56,189,248,0.28);">
+                        <h3 data-en="Travel Agency Tour Funnel" data-bn="ট্রাভেল এজেন্সি ট্যুর ফানেল">Travel Agency Tour Funnel</h3>
+                        <p data-en="Package showcase page with automated inquiry capture and instant WhatsApp follow-up routing." data-bn="ট্যুর প্যাকেজ শোকেস পেজ থেকে অটোমেটিক কাস্টমার লিড সংগ্রহ এবং সরাসরি WhatsApp ফলো-আপ সিস্টেম।">Package showcase page with automated inquiry capture and instant WhatsApp follow-up routing.</p>
+                    </div>
+                    <button class="btn-red" style="width:100%;" onclick="openServiceModal('travel')" data-en="View Case & Demo →" data-bn="বিস্তারিত ও ডেমো দেখুন →">View Case & Demo →</button>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="card project-item" data-cat="commerce">
+                    <div>
+                        <img src="p5.jpg" alt="F-Commerce One-Page Checkout" style="width:100%; height:160px; object-fit:cover; border-radius:10px; margin-bottom:16px; border:1px solid rgba(56,189,248,0.28);">
+                        <h3 data-en="F-Commerce One-Page Checkout" data-bn="এফ-কমার্স ওয়ান-পেজ চেকআউট">F-Commerce One-Page Checkout</h3>
+                        <p data-en="Fast order landing page for Facebook sellers with automated invoice rows and revenue calculation." data-bn="ফেসবুক পেজের কাস্টমারদের জন্য দ্রুত অর্ডার ল্যান্ডিং পেজ এবং গুগল শিটে অটোমেটিক ইনভয়েস হিসাব।">Fast order landing page for Facebook sellers with automated invoice rows and revenue calculation.</p>
+                    </div>
+                    <button class="btn-red" style="width:100%;" onclick="openServiceModal('ecommerce')" data-en="View Case & Demo →" data-bn="বিস্তারিত ও ডেমো দেখুন →">View Case & Demo →</button>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="card project-item" data-cat="restaurant">
+                    <div>
+                        <img src="p6.jpg" alt="Food Cart Token & Sales Tracker" style="width:100%; height:160px; object-fit:cover; border-radius:10px; margin-bottom:16px; border:1px solid rgba(56,189,248,0.28);">
+                        <h3 data-en="Food Cart Token & Sales Tracker" data-bn="ফুড কার্ট টোকেন ও সেলস ট্র্যাকার">Food Cart Token & Sales Tracker</h3>
+                        <p data-en="Lightweight mobile menu with digital token numbers and automatic end-of-day cash summary." data-bn="ফুড কার্টের জন্য ডিজিটাল টোকেন নম্বরসহ মোবাইল মেনু এবং দিনশেষে মোট বিক্রির অটোমেটিক হিসাব।">Lightweight mobile menu with digital token numbers and automatic end-of-day cash summary.</p>
+                    </div>
+                    <button class="btn-red" style="width:100%;" onclick="openServiceModal('restaurant')" data-en="View Case & Demo →" data-bn="বিস্তারিত ও ডেমো দেখুন →">View Case & Demo →</button>
+                </div>
+            </div>
+            <!-- Tech Stack Strip -->
+            <div class="tech-strip" style="margin-top: 45px;">
+                <div>
+                    <span class="pill-badge" style="margin-bottom:6px;" data-en="🛠 Tech stack" data-bn="🛠 প্রযুক্তি">🛠 Tech stack</span>
+                    <h3 style="font-size:1.3rem;" data-en="Lightweight tools, <span>production-ready</span>" data-bn="সহজ প্রযুক্তি, <span>শক্তিশালী সমাধান</span>">Lightweight tools, <span>production-ready</span></h3>
+                </div>
+                <div class="tech-logos">
+                    <span>📗 Google Sheets</span>
+                    <span>⚡ Apps Script</span>
+                    <span>🌐 HTML5 / JS</span>
+                    <span>📱 QR Engine</span>
+                    <span>💬 WhatsApp API</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+        <div class="container">
+            <div class="sec-head">
+                <span class="pill-badge" data-en="💳 Pricing" data-bn="💳 প্রাইসিং প্যাকেজ">💳 Pricing</span>
+                <h2 data-en="Simple, <span>honest pricing</span>" data-bn="সহজ ও <span>স্বচ্ছ প্রাইসিং</span>">Simple, <span>honest pricing</span></h2>
+                <p data-en="Pick a starting point—one-time setup with zero hidden fees. Pay only after testing your prototype." data-bn="আপনার ব্যবসার জন্য উপযুক্ত প্যাকেজ বেছে নিন—এককালীন সেটআপ ফি, কোনো লুকানো চার্জ নেই।">Pick a starting point—one-time setup with zero hidden fees. Pay only after testing your prototype.</p>
+            </div>
+
+            <div class="grid-3">
+                <!-- Basic -->
+                <div class="card price-card">
+                    <div>
+                        <h3 data-en="Starter" data-bn="স্টার্টার প্যাকেজ">Starter</h3>
+                        <p style="margin-bottom:0;" data-en="For food carts & small shops starting to automate." data-bn="ফুড কার্ট ও ছোট দোকানের অটোমেশন শুরুর জন্য।">For food carts & small shops starting to automate.</p>
+                        <div class="price-amount" data-en="৳2,500" data-bn="৳২,৫০০">৳2,500</div>
+                        <small style="color:var(--text-muted); display:block; margin-bottom:18px;" data-en="One-time setup" data-bn="এককালীন সেটআপ খরচ">One-time setup</small>
+                        <ul class="check-list" style="margin-bottom:24px;">
+                            <li><span class="chk">✓</span> <div data-en="Custom Mobile Landing Page" data-bn="কাস্টম মোবাইল ল্যান্ডিং পেজ">Custom Mobile Landing Page</div></li>
+                            <li><span class="chk">✓</span> <div data-en="Google Sheet Auto-Sync" data-bn="গুগল শিট অটো-সিঙ্ক">Google Sheet Auto-Sync</div></li>
+                            <li><span class="chk">✓</span> <div data-en="Print-Ready QR Code Design" data-bn="প্রিন্ট-রেডি QR কোড ডিজাইন">Print-Ready QR Code Design</div></li>
+                            <li><span class="chk">✓</span> <div data-en="15 Days Free Support" data-bn="১৫ দিন ফ্রি সাপোর্ট">15 Days Free Support</div></li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/8801981515897?text=Hi%20WorkNaki,%20I%20am%20interested%20in%20the%20Starter%20Package%20(2,500%20BDT)." target="_blank" class="btn-red" style="width:100%;" data-en="Discuss this package →" data-bn="এই প্যাকেজটি নিন →">Discuss this package →</a>
+                </div>
+
+                <!-- Premium -->
+                <div class="card price-card popular">
+                    <span class="popular-badge" data-en="★ Most Popular" data-bn="★ সবচেয়ে জনপ্রিয়">★ Most Popular</span>
+                    <div>
+                        <h3 data-en="Business Pro" data-bn="বিজনেস প্রো">Business Pro</h3>
+                        <p style="margin-bottom:0;" data-en="Our most popular plan for restaurants, salons & coaching." data-bn="রেস্টুরেন্ট, সেলুন ও কোচিং সেন্টারের জন্য সেরা প্যাকেজ।">Our most popular plan for restaurants, salons & coaching.</p>
+                        <div class="price-amount" data-en="৳4,500 <strike>৳6,500</strike>" data-bn="৳৪,৫০০ <strike>৳৬,৫০০</strike>">৳4,500 <strike>৳6,500</strike></div>
+                        <small style="color:var(--text-muted); display:block; margin-bottom:18px;" data-en="One-time setup" data-bn="এককালীন সেটআপ খরচ">One-time setup</small>
+                        <ul class="check-list" style="margin-bottom:24px;">
+                            <li><span class="chk">✓</span> <div data-en="Multi-View Dashboard (Customer + Staff)" data-bn="মাল্টি-ভিউ ড্যাশবোর্ড (কাস্টমার + স্টাফ)">Multi-View Dashboard (Customer + Staff)</div></li>
+                            <li><span class="chk">✓</span> <div data-en="Automated Daily Sales & Revenue Sheet" data-bn="দৈনিক সেলস ও আয়ের অটোমেটিক শিট">Automated Daily Sales & Revenue Sheet</div></li>
+                            <li><span class="chk">✓</span> <div data-en="Table-wise / Slot-wise QR Stands" data-bn="টেবিল বা স্লট অনুযায়ী QR স্ট্যান্ড ডিজাইন">Table-wise / Slot-wise QR Stands</div></li>
+                            <li><span class="chk">✓</span> <div data-en="Direct WhatsApp Order Alerts" data-bn="সরাসরি WhatsApp অর্ডার অ্যালার্ট">Direct WhatsApp Order Alerts</div></li>
+                            <li><span class="chk">✓</span> <div data-en="1 Month Priority Support & Training" data-bn="১ মাস প্রায়োরিটি সাপোর্ট ও ট্রেনিং">1 Month Priority Support & Training</div></li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/8801981515897?text=Hi%20WorkNaki,%20I%20want%20to%20book%20the%20Business%20Pro%20Package%20(4,500%20BDT)." target="_blank" class="btn-green" style="width:100%;" data-en="Discuss this package →" data-bn="এই প্যাকেজটি বুক করুন →">Discuss this package →</a>
+                </div>
+
+                <!-- Custom -->
+                <div class="card price-card">
+                    <div>
+                        <h3 data-en="Custom System" data-bn="কাস্টম সিস্টেম">Custom System</h3>
+                        <p style="margin-bottom:0;" data-en="Full-scale workflow & QR pass automation for events/agencies." data-bn="সেমিনার, ট্রাভেল এজেন্সি ও বড় প্রতিষ্ঠানের পূর্ণাঙ্গ অটোমেশন।">Full-scale workflow & QR pass automation for events/agencies.</p>
+                        <div class="price-amount" data-en="৳8,000+" data-bn="৳৮,০০০+">৳8,000+</div>
+                        <small style="color:var(--text-muted); display:block; margin-bottom:18px;" data-en="Custom quote" data-bn="কাস্টম কোটেশন">Custom quote</small>
+                        <ul class="check-list" style="margin-bottom:24px;">
+                            <li><span class="chk">✓</span> <div data-en="Custom Multi-Page Web App" data-bn="কাস্টম মাল্টি-পেজ ওয়েব অ্যাপ">Custom Multi-Page Web App</div></li>
+                            <li><span class="chk">✓</span> <div data-en="Auto QR Pass / Certificate Generator" data-bn="অটো QR এন্ট্রি পাস ও সার্টিফিকেট">Auto QR Pass / Certificate Generator</div></li>
+                            <li><span class="chk">✓</span> <div data-en="Advanced Apps Script Workflows" data-bn="অ্যাডভান্সড অ্যাপস স্ক্রিপ্ট অটোমেশন">Advanced Apps Script Workflows</div></li>
+                            <li><span class="chk">✓</span> <div data-en="Staff Role & Inventory Tracking" data-bn="স্টাফ রোল ও স্টক ট্র্যাকিং">Staff Role & Inventory Tracking</div></li>
+                            <li><span class="chk">✓</span> <div data-en="3 Months Dedicated Support" data-bn="৩ মাস ডেডিকেটেড সাপোর্ট">3 Months Dedicated Support</div></li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/8801981515897?text=Hi%20WorkNaki,%20I%20need%20a%20Custom%20Automation%20System." target="_blank" class="btn-red" style="width:100%;" data-en="Request custom quote →" data-bn="কাস্টম কোটেশন চান →">Request custom quote →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq">
+        <div class="container">
+            <div class="sec-head">
+                <span class="pill-badge" data-en="? FAQ" data-bn="? সাধারণ প্রশ্নোত্তর">? FAQ</span>
+                <h2 data-en="Frequently asked <span>questions</span>" data-bn="সচরাচর জিজ্ঞাসিত <span>প্রশ্নসমূহ</span>">Frequently asked <span>questions</span></h2>
+                <p data-en="Everything you need to know about working with WorkNaki." data-bn="WorkNaki-এর অটোমেশন সার্ভিস সম্পর্কে আপনার সাধারণ প্রশ্নগুলোর উত্তর।">Everything you need to know about working with WorkNaki.</p>
+            </div>
+
+            <div class="faq-wrap">
+                <div class="faq-item">
+                    <button class="faq-q" onclick="toggleFaq(this)">
+                        <span data-en="How long does it take to set up my automation?" data-bn="আমার ব্যবসার অটোমেশন সেটআপ করতে কতদিন সময় লাগবে?">How long does it take to set up my automation?</span>
+                        <span>+</span>
+                    </button>
+                    <div class="faq-a" data-en="Most restaurant, salon, or booking automations are delivered and tested within 24 to 48 hours once you share your menu or service list." data-bn="আপনার মেনু বা সার্ভিসের তালিকা দেওয়ার পর সাধারণত ২৪ থেকে ৪৮ ঘণ্টার মধ্যেই পুরো সিস্টেম তৈরি ও টেস্ট করে বুঝিয়ে দেওয়া হয়।">Most restaurant, salon, or booking automations are delivered and tested within 24 to 48 hours once you share your menu or service list.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q" onclick="toggleFaq(this)">
+                        <span data-en="Do I need to pay monthly software fees?" data-bn="প্রতি মাসে কি কোনো সফটওয়্যার চার্জ দিতে হবে?">Do I need to pay monthly software fees?</span>
+                        <span>+</span>
+                    </button>
+                    <div class="faq-a" data-en="No! Our systems run on your own Google Sheets and lightweight web hosting, so you avoid expensive monthly software subscriptions." data-bn="না! আমাদের সিস্টেম আপনার নিজের গুগল শিট ও ফ্রি ওয়েব হোস্টিংয়ে চলে, তাই প্রতি মাসে বাড়তি কোনো সফটওয়্যার বিল দিতে হবে না।">No! Our systems run on your own Google Sheets and lightweight web hosting, so you avoid expensive monthly software subscriptions.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q" onclick="toggleFaq(this)">
+                        <span data-en="Can I update my menu prices or services later?" data-bn="পরবর্তীতে কি মেনুর দাম বা সার্ভিস পরিবর্তন করা যাবে?">Can I update my menu prices or services later?</span>
+                        <span>+</span>
+                    </button>
+                    <div class="faq-a" data-en="Yes, we provide a simple guide so you can update prices anytime, or you can message us on WhatsApp for quick updates." data-bn="হ্যাঁ, অবশ্যই। আপনি নিজেই যেকোনো সময় দাম পরিবর্তন করতে পারবেন, অথবা আমাদের WhatsApp-এ জানালে আমরা দ্রুত আপডেট করে দেবো।">Yes, we provide a simple guide so you can update prices anytime, or you can message us on WhatsApp for quick updates.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q" onclick="toggleFaq(this)">
+                        <span data-en="Will I own the Google Sheet and customer data?" data-bn="গুগল শিট এবং কাস্টমারের তথ্যের মালিকানা কি আমার থাকবে?">Will I own the Google Sheet and customer data?</span>
+                        <span>+</span>
+                    </button>
+                    <div class="faq-a" data-en="100%. All orders, customer phone numbers, and sales records go directly into your personal Google Drive spreadsheet." data-bn="১০০%। সব অর্ডার, কাস্টমারের নাম্বার এবং বিক্রির হিসাব সরাসরি আপনার নিজের গুগল ড্রাইভের শিটে জমা হবে।">100%. All orders, customer phone numbers, and sales records go directly into your personal Google Drive spreadsheet.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Project Brief Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="sec-head">
+                <span class="pill-badge" data-en="✉ Let’s start a conversation" data-bn="✉ যোগাযোগ করুন">✉ Let’s start a conversation</span>
+                <h2 data-en="Let’s <span>talk</span>" data-bn="চলুন <span>কথা বলি</span>">Let’s <span>talk</span></h2>
+                <p data-en="Tell us what takes too much time in your business. We’ll build a free prototype and reach out on WhatsApp." data-bn="আপনার ব্যবসার কোন কাজটি অটোমেট করতে চান তা জানান। আমরা ফ্রি প্রোটোটাইপ তৈরি করে WhatsApp-এ যোগাযোগ করব।">Tell us what takes too much time in your business. We’ll build a free prototype and reach out on WhatsApp.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="info-stack">
+                    <div class="mini-info-card">
+                        <strong style="color:var(--neon-cyan);" data-en="📍 Based in" data-bn="📍 অবস্থান">📍 Based in</strong>
+                        <p style="font-size:14px; color:var(--text-muted);" data-en="Bangladesh (Serving Local & Global Clients)" data-bn="বাংলাদেশ (দেশি ও আন্তর্জাতিক ক্লায়েন্টদের জন্য)">Bangladesh (Serving Local & Global Clients)</p>
+                    </div>
+                    <div class="mini-info-card">
+                        <strong style="color:var(--neon-cyan);" data-en="📞 WhatsApp & Call" data-bn="📞 হোয়াটসঅ্যাপ ও কল">📞 WhatsApp & Call</strong>
+                        <p style="font-size:14px; color:var(--text-muted);" data-en="+880 1XXX-XXXXXX (Sat–Thu, 10 AM – 10 PM)" data-bn="+880 1XXX-XXXXXX (শনি–বৃহঃ, সকাল ১০টা – রাত ১০টা)">+880 1XXX-XXXXXX (Sat–Thu, 10 AM – 10 PM)</p>
+                    </div>
+                    <div class="mini-info-card">
+                        <strong style="color:var(--neon-cyan);" data-en="⚡ Prefer a quick conversation?" data-bn="⚡ সরাসরি কথা বলতে চান?">⚡ Prefer a quick conversation?</strong>
+                        <p style="font-size:13.5px; color:var(--text-muted); margin:6px 0 12px;" data-en="Talk to us directly on WhatsApp for an instant demo." data-bn="তাৎক্ষণিক লাইভ ডেমোর জন্য সরাসরি WhatsApp-এ মেসেজ দিন।">Talk to us directly on WhatsApp for an instant demo.</p>
+                        <a href="https://wa.me/8801981515897?text=Hi%20WorkNaki,%20I%20want%20to%20automate%20my%20business." target="_blank" class="btn-green" style="width:100%;" data-en="💬 Discuss on WhatsApp" data-bn="💬 WhatsApp-এ কথা বলুন">💬 Discuss on WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom:16px;" data-en="Project details" data-bn="প্রজেক্টের তথ্য দিন">Project details</h3>
+                    <form onsubmit="sendToWhatsApp(event)" class="form-grid">
+                        <div class="input-group">
+                            <label data-en="Your Name *" data-bn="আপনার নাম *">Your Name *</label>
+                            <input type="text" id="fName" placeholder="আপনার নাম / Your Name" required>
+                        </div>
+                        <div class="input-group">
+                            <label data-en="Business / Shop Name *" data-bn="প্রতিষ্ঠান বা দোকানের নাম *">Business / Shop Name *</label>
+                            <input type="text" id="fBiz" placeholder="যেমন: ক্যাফে গ্রিন / স্টাইল জোন" required>
+                        </div>
+                        <div class="input-group">
+                            <label data-en="Phone / WhatsApp *" data-bn="ফোন / WhatsApp নাম্বার *">Phone / WhatsApp *</label>
+                            <input type="text" id="fPhone" placeholder="01XXXXXXXXX" required>
+                        </div>
+                        <div class="input-group">
+                            <label data-en="Service Interested In" data-bn="কোন সার্ভিসটি প্রয়োজন?">Service Interested In</label>
+                            <select id="fService">
+                                <option value="Restaurant QR Automation">Restaurant QR Automation (রেস্টুরেন্ট)</option>
+                                <option value="Salon Serial Booking">Salon Serial Booking (সেলুন ও পার্লার)</option>
+                                <option value="IELTS / Seminar QR Pass">IELTS / Seminar QR Pass (সেমিনার)</option>
+                                <option value="Travel Agency Lead System">Travel Agency Lead System (ট্রাভেল)</option>
+                                <option value="E-Commerce Order Page">E-Commerce Order Page (অনলাইন শপ)</option>
+                            </select>
+                        </div>
+                        <div class="input-group full">
+                            <label data-en="What would you like to automate?" data-bn="কী ধরনের অটোমেশন চাচ্ছেন?">What would you like to automate?</label>
+                            <textarea id="fMsg" rows="3" placeholder="আপনার ব্যবসার ধরন ও চাহিদা সংক্ষেপে লিখুন..."></textarea>
+                        </div>
+                        <div class="input-group full">
+                            <button type="submit" class="btn-green" style="width:100%;" data-en="Send my project brief via WhatsApp →" data-bn="WhatsApp-এ তথ্য পাঠান →">Send my project brief via WhatsApp →</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <strong style="font-size:1.3rem; font-family:'Plus Jakarta Sans', sans-serif; color:#fff;">WORK<span style="color:var(--neon-cyan);">NAKI</span></strong>
+                    <p style="color:var(--text-muted); font-size:14px; margin-top:10px;" data-en="Building smart landing page & Google Sheet automation systems for modern businesses." data-bn="আধুনিক ব্যবসার জন্য স্মার্ট ল্যান্ডিং পেজ এবং গুগল শিট অটোমেশন সিস্টেম তৈরি করছি।">Building smart landing page & Google Sheet automation systems for modern businesses.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 data-en="Services" data-bn="সার্ভিসসমূহ">Services</h4>
+                    <ul>
+                        <li><a onclick="openServiceModal('restaurant')" data-en="Restaurant QR System" data-bn="রেস্টুরেন্ট QR সিস্টেম">Restaurant QR System</a></li>
+                        <li><a onclick="openServiceModal('salon')" data-en="Salon Booking" data-bn="সেলুন বুকিং">Salon Booking</a></li>
+                        <li><a onclick="openServiceModal('seminar')" data-en="Seminar QR Pass" data-bn="সেমিনার QR পাস">Seminar QR Pass</a></li>
+                        <li><a onclick="openServiceModal('ecommerce')" data-en="E-Commerce Checkout" data-bn="ই-কমার্স চেকআউট">E-Commerce Checkout</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-en="Company" data-bn="এজেন্সি">Company</h4>
+                    <ul>
+                        <li><a href="#projects" data-en="Live Prototypes" data-bn="লাইভ প্রোটোটাইপ">Live Prototypes</a></li>
+                        <li><a href="#process" data-en="Our Process" data-bn="কাজের ধাপ">Our Process</a></li>
+                        <li><a href="#pricing" data-en="Pricing" data-bn="প্যাকেজসমূহ">Pricing</a></li>
+                        <li><a href="#faq" data-en="FAQ" data-bn="প্রশ্নোত্তর">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-en="Contact" data-bn="যোগাযোগ">Contact</h4>
+                    <ul>
+                        <li><a href="https://wa.me/8801981515897" target="_blank" data-en="WhatsApp Support" data-bn="হোয়াটসঅ্যাপ সাপোর্ট">WhatsApp Support</a></li>
+                        <li><a href="#contact" data-en="Request Free Demo" data-bn="ফ্রি ডেমো চান">Request Free Demo</a></li>
+                        <li><a href="#" data-en="Bangladesh" data-bn="বাংলাদেশ">Bangladesh</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 WorkNaki. All rights reserved.</span>
+                <span data-en="Smart Automation Agency" data-bn="স্মার্ট অটোমেশন এজেন্সি">Smart Automation Agency</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SERVICE + LIVE DEMO MODAL -->
+    <div class="modal-overlay" id="serviceModal" onclick="if(event.target===this) closeModal()">
+        <div class="modal-box">
+            <button class="btn-red modal-close" style="padding:7px 14px; font-size:13px;" onclick="closeModal()">✕ Close</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = 'en';
+
+        // 1. Service & Live Prototype Modal Data (Bilingual)
+        const serviceData = {
+            restaurant: {
+                tag: { en: "RESTAURANT & CAFE AUTOMATION", bn: "রেস্টুরেন্ট ও ক্যাফে অটোমেশন" },
+                title: { en: "4-Panel Restaurant QR Ordering & Google Sheet Engine", bn: "৪-প্যানেল রেস্টুরেন্ট QR অর্ডারিং ও গুগল শিট ইঞ্জিন" },
+                desc: {
+                    en: "Click '+ Order' on any item in the Customer panel on the left—watch how the Kitchen screen, Owner dashboard, and Google Sheet update simultaneously!",
+                    bn: "নিচের লাইভ ডেমোতে বাম পাশের কাস্টমার মেনু থেকে যেকোনো খাবারে '+ অর্ডার' চাপুন—দেখুন কীভাবে একসাথে কিচেন, মালিক ও গুগল শিট আপডেট হয়!"
+                },
+                hasSandbox: true,
+                waText: "হাই WorkNaki, আমি রেস্টুরেন্ট QR অটোমেশন ডেমোটি দেখেছি, আমার দোকানের জন্য বিস্তারিত জানতে চাই।"
+            },
+            salon: {
+                tag: { en: "SALON & PARLOR AUTOMATION", bn: "সেলুন ও পার্লার অটোমেশন" },
+                title: { en: "Smart Salon Queue & Appointment Booking System", bn: "স্মার্ট সেলুন সিরিয়াল ও অ্যাপয়েন্টমেন্ট বুকিং সিস্টেম" },
+                desc: {
+                    en: "Customers scan a QR code or open your link to book their haircut/facial time slot. Your Google Sheet automatically updates the live serial.",
+                    bn: "কাস্টমার দোকানের QR স্ক্যান করে বা ফেসবুক পেজের লিংক থেকে চুল কাটা বা ফেসিয়ালের টাইম স্লট বুক করবে। মালিকের গুগল শিটে সিরিয়াল অটো-আপডেট হবে।"
+                },
+                features: {
+                    en: ["Mobile booking page for customers", "Staff-wise separate time slots", "Automated serial & daily income sheet"],
+                    bn: ["কাস্টমারের জন্য মোবাইল বুকিং পেজ", "স্টাফ অনুযায়ী আলাদা টাইম-স্লট", "অটোমেটিক সিরিয়াল ও ডেইলি ইনকাম শিট"]
+                },
+                waText: "হাই WorkNaki, আমি সেলুন সিরিয়াল অটোমেশন সিস্টেম নিয়ে জানতে চাই।"
+            },
+            seminar: {
+                tag: { en: "IELTS & WORKSHOP AUTOMATION", bn: "IELTS ও ওয়ার্কশপ অটোমেশন" },
+                title: { en: "Seminar Registration & Auto QR Entry Pass System", bn: "সেমিনার রেজিস্ট্রেশন ও অটো QR এন্ট্রি পাস সিস্টেম" },
+                desc: {
+                    en: "Students fill out the online registration form, data is saved to Google Sheets, and a unique QR entry pass is generated instantly.",
+                    bn: "যেকোনো সেমিনার, ফ্রি ক্লাস বা ওয়ার্কশপের জন্য স্টুডেন্টরা অনলাইনে ফর্ম পূরণ করলেই তথ্য গুগল শিটে সেভ হবে এবং সাথে সাথে ইউনিক QR কোডসহ এন্ট্রি পাস তৈরি হবে।"
+                },
+                features: {
+                    en: ["Custom registration landing page", "Instant unique QR code pass generation", "Scan-to-verify gate attendance tracking"],
+                    bn: ["কাস্টম রেজিস্ট্রেশন ল্যান্ডিং পেজ", "অটোমেটিক ইউনিক QR কোড পাস জেনারেশন", "গেটে স্ক্যান করে উপস্থিতি (Attendance) চেক"]
+                },
+                waText: "হাই WorkNaki, আমি সেমিনার রেজিস্ট্রেশন ও QR পাস সিস্টেম নিয়ে জানতে চাই।"
+            },
+            travel: {
+                tag: { en: "TRAVEL AGENCY AUTOMATION", bn: "ট্রাভেল এজেন্সি অটোমেশন" },
+                title: { en: "Tour Package Showcase & Lead Tracker System", bn: "ট্যুর প্যাকেজ শোকেস ও লিড ট্র্যাকার সিস্টেম" },
+                desc: {
+                    en: "High-converting landing pages for tour packages that capture inquiries straight into your agency's Google Sheet with instant WhatsApp routing.",
+                    bn: "সাজেক, কক্সবাজার বা ইন্টারন্যাশনাল ট্যুর প্যাকেজের জন্য হাই-কনভার্টিং ল্যান্ডিং পেজ। কাস্টমার প্যাকেজ সিলেক্ট করে ইনকোয়ারি পাঠালে সরাসরি এজেন্সির লিড শিটে জমা হবে।"
+                },
+                features: {
+                    en: ["Package details & pricing showcase", "Automated lead capture Google Sheet", "One-click WhatsApp follow-up button"],
+                    bn: ["প্যাকেজ ডিটেইলস ও প্রাইসিং পেজ", "অটোমেটিক লিড ক্যাপচার গুগল শিট", "ওয়ান-ক্লিক WhatsApp ফলো-আপ বাটন"]
+                },
+                waText: "হাই WorkNaki, আমি ট্রাভেল এজেন্সি অটোমেশন নিয়ে জানতে চাই।"
+            },
+            ecommerce: {
+                tag: { en: "E-COMMERCE & F-COMMERCE", bn: "ই-কমার্স ও এফ-কমার্স" },
+                title: { en: "One-Page Checkout & Auto Invoice Sheet", bn: "ওয়ান-পেজ চেকআউট ও অটো ইনভয়েস শিট" },
+                desc: {
+                    en: "Send Facebook ad traffic directly to a fast order page. Customer addresses, delivery charges, and totals are logged automatically in Sheets.",
+                    bn: "ফেসবুক অ্যাড থেকে কাস্টমারদের সরাসরি মিনি অর্ডার পেজে নিয়ে আসুন। নাম, ঠিকানা ও প্রোডাক্ট সিলেক্ট করে অর্ডার দিলেই আপনার শিটে ইনভয়েস ও ডেলিভারি লিস্ট রেডি হয়ে যাবে।"
+                },
+                features: {
+                    en: ["Fast-loading single-page order form", "Auto delivery charge & bill calculation", "Courier-ready Google Sheet export"],
+                    bn: ["দ্রুত লোডিং সিঙ্গেল-পেজ অর্ডার ফর্ম", "অটোমেটিক ডেলিভারি চার্জ ও বিল ক্যালকুলেশন", "কুরিয়ার বুকিংয়ের জন্য রেডি গুগল শিট"]
+                },
+                waText: "হাই WorkNaki, আমি অনলাইন বিজনেসের অর্ডার অটোমেশন নিয়ে জানতে চাই।"
+            },
+            custom: {
+                tag: { en: "CUSTOM WORKFLOW", bn: "কাস্টম ওয়ার্কফ্লো" },
+                title: { en: "Tailored Landing Page + Apps Script Automation", bn: "কাস্টম ল্যান্ডিং পেজ + অ্যাপস স্ক্রিপ্ট অটোমেশন" },
+                desc: {
+                    en: "We automate any repetitive workflow, custom form, or daily business calculation tailored specifically to your operations.",
+                    bn: "আপনার ব্যবসার ধরন অনুযায়ী যেকোনো ম্যানুয়াল কাজ বা হিসাবকে আমরা কাস্টম ওয়েব ফর্ম ও গুগল শিটের মাধ্যমে অটোমেট করে দেবো।"
+                },
+                features: {
+                    en: ["100% custom design & business logic", "Formula-driven Google Sheet dashboard", "Lifetime data ownership"],
+                    bn: ["১০০% কাস্টম ডিজাইন ও লজিক", "গুগল শিট ফর্মুলা ও ড্যাশবোর্ড", "লাইফটাইম ডাটা ওনারশিপ"]
+                },
+                waText: "হাই WorkNaki, আমি আমার ব্যবসার জন্য একটি কাস্টম অটোমেশন বানাতে চাই।"
+            }
+        };
+
+        let orderCount = 1;
+        let totalRevenue = 180;
+        let orderIdCounter = 101;
+
+        function openServiceModal(key) {
+            const data = serviceData[key];
+            const lang = currentLang;
+            const modal = document.getElementById('serviceModal');
+            const content = document.getElementById('modalContent');
+
+            let bodyHtml = `
+                <span class="pill-badge">${data.tag[lang]}</span>
+                <h2 style="font-size:1.75rem; margin-bottom:10px;">${data.title[lang]}</h2>
+                <p style="color:var(--text-muted); margin-bottom:20px;">${data.desc[lang]}</p>
+            `;
+
+            if (data.hasSandbox) {
+                orderCount = 1; totalRevenue = 180;
+                bodyHtml += `
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                    <strong style="color:var(--neon-cyan);">${lang === 'bn' ? '⚡ ইন্টারেক্টিভ ৪-প্যানেল লাইভ স্যান্ডবক্স:' : '⚡ Interactive 4-Panel Live Sandbox:'}</strong>
+                    <button class="btn-red" style="padding:6px 14px; font-size:12.5px;" onclick="openServiceModal('restaurant')">${lang === 'bn' ? '↺ ডেমো রিসেট' : '↺ Reset Demo'}</button>
+                </div>
+                <div class="sandbox-grid">
+                    <div class="sb-panel">
+                        <div class="sb-head"><span>${lang === 'bn' ? '১. কাস্টমার মোবাইল ভিউ' : '1. Customer Mobile View'}</span><span>Customer</span></div>
+                        <div class="sb-body">
+                            <select id="mTable" style="width:100%; padding:8px; background:#091530; color:#fff; border:1px solid var(--neon-border); border-radius:6px; margin-bottom:10px;">
+                                <option value="Table-01">Table-01 (VIP Corner)</option>
+                                <option value="Table-03">Table-03 (Family Zone)</option>
+                                <option value="Table-05">Table-05 (Window Side)</option>
+                            </select>
+                            <div class="menu-row"><span>${lang === 'bn' ? 'চিকেন কাচ্চি (৳২৮০)' : 'Chicken Kacchi (৳280)'}</span><button class="btn-green" style="padding:5px 12px; font-size:12.5px;" onclick="mOrder('Chicken Kacchi', 280)">${lang === 'bn' ? '+ অর্ডার' : '+ Order'}</button></div>
+                            <div class="menu-row"><span>${lang === 'bn' ? 'বিফ বার্গার (৳২২০)' : 'Beef Burger (৳220)'}</span><button class="btn-green" style="padding:5px 12px; font-size:12.5px;" onclick="mOrder('Beef Burger', 220)">${lang === 'bn' ? '+ অর্ডার' : '+ Order'}</button></div>
+                            <div class="menu-row" style="border:none;"><span>${lang === 'bn' ? 'কোল্ড কফি (৳১২০)' : 'Cold Coffee (৳120)'}</span><button class="btn-green" style="padding:5px 12px; font-size:12.5px;" onclick="mOrder('Cold Coffee', 120)">${lang === 'bn' ? '+ অর্ডার' : '+ Order'}</button></div>
+                            <div id="mCustMsg" style="margin-top:10px; padding:8px; border:1px solid var(--btn-green); border-radius:6px; display:none; font-size:12.5px;"></div>
+                        </div>
+                    </div>
+
+                    <div class="sb-panel">
+                        <div class="sb-head"><span>${lang === 'bn' ? '২. কিচেন ড্যাশবোর্ড' : '2. Kitchen Dashboard'}</span><span>Chef Screen</span></div>
+                        <div class="sb-body" id="mKitchen" style="max-height:210px; overflow-y:auto;">
+                            <div style="padding:8px; background:#091530; border-radius:6px; display:flex; justify-content:space-between; align-items:center;">
+                                <span><strong>Table-02</strong> • Chicken Fry</span>
+                                <span style="color:#4ADE80; font-weight:700;">✓ Ready</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sb-panel">
+                        <div class="sb-head"><span>${lang === 'bn' ? '৩. মালিকের লাইভ হিসাব' : '3. Owner Live Analytics'}</span><span>Owner View</span></div>
+                        <div class="sb-body">
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; text-align:center; margin-bottom:10px;">
+                                <div style="background:#091530; padding:12px; border-radius:8px;">
+                                    <h3 id="mOrdCount" style="color:var(--neon-cyan); font-size:1.5rem;">1</h3>
+                                    <small style="color:var(--text-muted);">${lang === 'bn' ? 'মোট অর্ডার' : 'Total Orders'}</small>
+                                </div>
+                                <div style="background:#091530; padding:12px; border-radius:8px;">
+                                    <h3 style="color:var(--neon-cyan); font-size:1.5rem;">৳<span id="mRev">180</span></h3>
+                                    <small style="color:var(--text-muted);">${lang === 'bn' ? 'মোট বিক্রি' : 'Total Sales'}</small>
+                                </div>
+                            </div>
+                            <div id="mAct" style="font-size:12.5px; color:var(--text-muted);">${lang === 'bn' ? 'Table-02 থেকে ৳১৮০ টাকার অর্ডার সম্পন্ন।' : 'Table-02 completed an order of ৳180.'}</div>
+                        </div>
+                    </div>
+
+                    <div class="sb-panel">
+                        <div class="sb-head"><span>${lang === 'bn' ? '৪. অটোমেটেড Google Sheet' : '4. Automated Google Sheet'}</span><span>Auto-Sync</span></div>
+                        <div class="sb-body" style="max-height:210px; overflow-y:auto;">
+                            <table class="gsheet">
+                                <thead><tr><th>${lang === 'bn' ? 'টেবিল' : 'Table'}</th><th>${lang === 'bn' ? 'আইটেম' : 'Item'}</th><th>${lang === 'bn' ? 'বিল' : 'Bill'}</th><th>${lang === 'bn' ? 'স্ট্যাটাস' : 'Status'}</th></tr></thead>
+                                <tbody id="mSheet">
+                                    <tr><td>Table-02</td><td>Chicken Fry</td><td>৳180</td><td style="color:#4ADE80;">Ready</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>`;
+            } else {
+                bodyHtml += `
+                <div style="background:#04091A; border:1px solid var(--neon-border); border-radius:12px; padding:20px; margin-bottom:20px;">
+                    <h4 style="color:var(--neon-cyan); margin-bottom:12px;">${lang === 'bn' ? 'এই সিস্টেমে যা যা থাকছে:' : 'Key Features Included:'}</h4>
+                    <ul class="check-list">
+                        ${data.features[lang].map(f => `<li><span class="chk">✓</span> <div>${f}</div></li>`).join('')}
+                    </ul>
+                </div>`;
+            }
+
+            bodyHtml += `
+                <div style="margin-top:24px; padding-top:18px; border-top:1px solid var(--neon-border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                    <span style="font-size:14px; color:var(--text-muted);">${lang === 'bn' ? 'আপনার ব্যবসার জন্য এমন সিস্টেম সেটআপ করতে চান?' : 'Want to set up a similar system for your business?'}</span>
+                    <a href="https://wa.me/8801981515897?text=${encodeURIComponent(data.waText)}" target="_blank" class="btn-green">${lang === 'bn' ? '💬 সরাসরি WhatsApp-এ অর্ডার করুন →' : '💬 Order via WhatsApp →'}</a>
+                </div>
+            `;
+
+            content.innerHTML = bodyHtml;
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('serviceModal').style.display = 'none';
+        }
+
+        function mOrder(item, price) {
+            const table = document.getElementById('mTable').value;
+            const id = 'o' + orderIdCounter++;
+
+            const msg = document.getElementById('mCustMsg');
+            msg.style.display = 'block';
+            msg.innerHTML = currentLang === 'bn' 
+                ? `✅ <strong>${table}</strong>-এ <strong>${item}</strong> অর্ডার হয়েছে! (<span id="mc-${id}" style="color:#F87171;">রান্না হচ্ছে...</span>)`
+                : `✅ Ordered <strong>${item}</strong> for <strong>${table}</strong>! (<span id="mc-${id}" style="color:#F87171;">Cooking...</span>)`;
+
+            const kitchen = document.getElementById('mKitchen');
+            const div = document.createElement('div');
+            div.style.cssText = "padding:8px; background:#091530; border:1px solid rgba(220,38,38,0.4); border-radius:6px; display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;";
+            div.innerHTML = `<span><strong>${table}</strong> • ${item}</span><button class="btn-green" style="padding:4px 10px; font-size:11.5px;" onclick="mReady('${id}', this)">Mark Ready</button>`;
+            kitchen.prepend(div);
+
+            orderCount++; totalRevenue += price;
+            document.getElementById('mOrdCount').innerText = orderCount;
+            document.getElementById('mRev').innerText = totalRevenue;
+            document.getElementById('mAct').innerText = currentLang === 'bn'
+                ? `${table} থেকে এইমাত্র ${item} (৳${price}) অর্ডার হয়েছে!`
+                : `New order: ${item} (৳${price}) from ${table}!`;
+
+            const sheet = document.getElementById('mSheet');
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${table}</td><td>${item}</td><td>৳${price}</td><td id="ms-${id}" style="color:#F87171;">Cooking</td>`;
+            sheet.prepend(tr);
+        }
+
+        function mReady(id, btn) {
+            btn.outerHTML = `<span style="color:#4ADE80; font-weight:700;">✓ Ready</span>`;
+            const c = document.getElementById('mc-' + id);
+            if (c) { c.innerText = currentLang === 'bn' ? "রেডি! সার্ভ হচ্ছে" : "Ready! Serving now"; c.style.color = "#4ADE80"; }
+            const s = document.getElementById('ms-' + id);
+            if (s) { s.innerText = "Ready"; s.style.color = "#4ADE80"; }
+        }
+
+        // 2. Project Filter Tabs
+        function filterProjects(cat, btn) {
+            document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.project-item').forEach(card => {
+                card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+            });
+        }
+
+        // 3. FAQ Accordion
+        function toggleFaq(btn) {
+            const ans = btn.nextElementSibling;
+            const isOpen = ans.style.display === 'block';
+            document.querySelectorAll('.faq-a').forEach(a => a.style.display = 'none');
+            ans.style.display = isOpen ? 'none' : 'block';
+        }
+
+        // 4. Full-Site Language Switcher (100% English <-> Bangla)
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'bn' : 'en';
+            document.documentElement.lang = currentLang;
+            document.getElementById('langBtn').innerText = currentLang === 'en' ? 'বাংলায় দেখুন' : 'Switch to English';
+
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.innerHTML = el.getAttribute('data-' + currentLang);
+            });
+        }
+
+        // 5. Contact Form -> WhatsApp Redirect
+        function sendToWhatsApp(e) {
+            e.preventDefault();
+            const name = document.getElementById('fName').value;
+            const biz = document.getElementById('fBiz').value;
+            const phone = document.getElementById('fPhone').value;
+            const service = document.getElementById('fService').value;
+            const msg = document.getElementById('fMsg').value;
+            const text = `হাই WorkNaki,%0Aনাম: ${name}%0Aব্যবসা: ${biz}%0Aফোন: ${phone}%0Aসার্ভিস: ${service}%0Aবিস্তারিত: ${msg}`;
+            window.open(`https://wa.me/8801981515897?text=${text}`, '_blank');
+        }
+    </script>
+</body>
+</html>
