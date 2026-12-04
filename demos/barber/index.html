@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXE CUTS &amp; STUDIO — Booking &amp; POS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #18181b;
+      --accent: #b45309;
+      --accent-light: #fef3c7;
+      --success: #15803d;
+      --danger: #b91c1c;
+      --info: #1d4ed8;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5; }
+    header {
+      background: var(--primary); color: #fff; padding: 12px 20px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .brand { font-size: 17px; font-weight: 700; letter-spacing: 0.4px; }
+    .sub-brand { font-size: 11.5px; color: #cbd5e1; }
+    .top-nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    button {
+      border: none; border-radius: 7px; padding: 8px 14px; font-size: 13px;
+      font-weight: 600; cursor: pointer; transition: all 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    button:hover:not(:disabled) { opacity: 0.92; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-info { background: var(--info); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-light { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
+    .btn-light.active-filter { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-nav { background: rgba(255,255,255,0.12); color: #fff; }
+    .btn-nav.active { background: #fff; color: var(--primary); }
+    .lang-pill { background: var(--accent); color: #fff; font-size: 12px; padding: 6px 11px; }
+
+    .container { max-width: 1180px; margin: 20px auto; padding: 0 14px 40px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); margin-bottom: 16px;
+    }
+    .card h3 { margin: 0 0 10px; font-size: 15.5px; font-weight: 700; color: var(--primary); }
+    .hint { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
+    .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; padding: 12px; }
+    .stat-val { font-size: 20px; font-weight: 700; color: var(--primary); margin-top: 3px; }
+    .stat-lbl { font-size: 12px; color: var(--muted); }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; margin-top: 10px; }
+    input, select {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border);
+      border-radius: 7px; font-size: 13.5px; background: #fff; color: var(--text);
+    }
+    .service-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 8px; max-height: 195px; overflow-y: auto; padding: 8px;
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 8px;
+    }
+    .srv-item {
+      display: flex; align-items: flex-start; gap: 8px; background: #fff;
+      border: 1px solid var(--border); border-radius: 7px; padding: 8px; cursor: pointer; font-size: 12.5px;
+    }
+    .srv-item input { width: auto; margin-top: 3px; }
+    .summary-strip {
+      background: var(--accent-light); border: 1px solid #fcd34d; border-radius: 8px;
+      padding: 10px 12px; margin-top: 10px; display: flex; justify-content: space-between; font-weight: 700;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; color: var(--muted); font-weight: 700; }
+    .table-wrap { overflow-x: auto; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 5px; font-size: 11px; font-weight: 700; }
+    .b-avail { background: #dcfce7; color: #166534; }
+    .b-busy { background: #dbeafe; color: #1e40af; }
+    .b-break { background: #fef3c7; color: #92400e; }
+    .b-off { background: #fee2e2; color: #991b1b; }
+    .b-done { background: #e2e8f0; color: #334155; }
+    .doc-card { border: 1px solid var(--border); border-radius: 10px; padding: 13px; background: #f8fafc; }
+    .ticket-big { font-size: 26px; font-weight: 700; color: var(--accent); }
+    .wa-box { background: #ecfdf5; border: 1px solid #86efac; border-radius: 8px; padding: 11px; margin-top: 12px; }
+    .loyalty-banner {
+      background: #eff6ff; border: 1px solid #93c5fd; color: #1e3a8a;
+      border-radius: 7px; padding: 8px 10px; margin-top: 8px; font-size: 12.5px; font-weight: 600;
+    }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; bottom: 18px; right: 18px; background: #0f172a; color: #fff;
+      padding: 10px 16px; border-radius: 7px; font-size: 13px; z-index: 1200; display: none;
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.6);
+      display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 1000;
+    }
+    .modal-box {
+      background: #fff; border-radius: 12px; max-width: 630px; width: 100%;
+      padding: 18px; max-height: 92vh; overflow-y: auto; box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+    }
+    .receipt-sheet { border: 1.5px dashed #64748b; padding: 14px; border-radius: 8px; margin-top: 10px; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea { position: fixed; left: 0; top: 0; width: 100%; padding: 16px; background: #fff; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand" id="shopTitle">LUXE CUTS &amp; STUDIO</div>
+    <div class="sub-brand" id="shopSub">Barbershop, Salon &amp; Beauty Booking Desk</div>
+  </div>
+  <div class="top-nav">
+    <button id="langToggleBtn" class="lang-pill">🌐 EN</button>
+    <button id="navClient" class="btn-nav active" data-t="navBook">Book &amp; Track</button>
+    <button id="navStaff" class="btn-nav" data-t="navStaff">Staff Portal</button>
+    <button id="navRefresh" class="btn-nav" data-t="navRefresh">Refresh</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- CLIENT VIEW -->
+  <div id="clientView">
+    <div class="grid-2">
+      <div class="card">
+        <h3 data-t="bookTitle">Book Your Appointment</h3>
+        <form id="clientBookForm">
+          <label data-t="lblStylist">Select Stylist / Barber</label>
+          <select id="cStylist" required></select>
+
+          <label data-t="lblServices">Choose Services</label>
+          <div id="cServicesGrid" class="service-grid"></div>
+          <div class="summary-strip">
+            <span id="cEstTime">Duration: 0 min</span>
+            <span id="cEstPrice">Est. Total: $0</span>
+          </div>
+
+          <div class="grid-2" style="gap:10px;">
+            <div>
+              <label data-t="lblName">Your Full Name *</label>
+              <input type="text" id="cName" required>
+            </div>
+            <div>
+              <label data-t="lblPhone">Phone / WhatsApp *</label>
+              <input type="tel" id="cPhone" placeholder="10-11 digits" required>
+            </div>
+          </div>
+          <label data-t="lblEmail">Email (Optional — for instant receipt)</label>
+          <input type="email" id="cEmail" placeholder="you@example.com">
+
+          <button type="submit" id="btnClientBook" class="btn-accent" style="width:100%; margin-top:14px; padding:11px;" data-t="btnConfirmBook">
+            Confirm Booking &amp; Get Ticket
+          </button>
+        </form>
+        <div id="bookingResult"></div>
+      </div>
+
+      <div class="card">
+        <h3 data-t="trackTitle">Live Queue &amp; Ticket Tracker</h3>
+        <p class="hint" data-t="trackHint">Enter your full 10-11 digit phone number or Booking ID (e.g. BKG-XXXX).</p>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="trackInput" placeholder="Full Phone or BKG-XXXX">
+          <button id="btnTrack" class="btn-primary" data-t="btnCheck">Check</button>
+        </div>
+        <div id="trackResult" style="margin-top:12px;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h3 style="margin:0;" data-t="liveChairsTitle">Live Stylist Stations</h3>
+        <span class="hint" style="margin:0;" data-t="autoSyncHint">Auto-refreshes when tab is active</span>
+      </div>
+      <div id="liveStylistsBoard" class="grid-2" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- STAFF VIEW -->
+  <div id="staffView" class="hidden">
+    <div id="loginBox" class="card" style="max-width:380px; margin:28px auto;">
+      <h3 data-t="staffLoginTitle">Staff &amp; Owner Login</h3>
+      <p class="hint" data-t="staffPinHint">Enter your assigned PIN (locks 15m after 5 wrong tries).</p>
+      <input type="password" id="staffPin" placeholder="PIN">
+      <button id="btnLogin" class="btn-primary" style="width:100%; margin-top:12px; padding:10px;" data-t="btnLogin">Login</button>
+    </div>
+
+    <div id="staffWorkspace" class="hidden">
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div id="staffUserInfo" style="font-weight:700;"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="tabFloor" class="btn-light" data-t="tabFloor">Floor &amp; Queue</button>
+          <button id="tabPos" class="btn-light" data-t="tabPos">POS &amp; Payments</button>
+          <button id="tabOwner" class="btn-light" data-t="tabOwner">Owner Analytics</button>
+          <button id="btnLogout" class="btn-danger" data-t="btnLogout">Logout</button>
+        </div>
+      </div>
+
+      <!-- FLOOR & QUEUE -->
+      <div id="secFloor" class="hidden">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <h3 style="margin:0;" data-t="floorCtrlTitle">Station Queue Control</h3>
+            <button class="btn-accent" data-action="open-pos" data-t="btnWalkinPos">+ Walk-in Checkout (POS)</button>
+          </div>
+          <div class="grid-2" style="margin-top:8px;">
+            <div>
+              <label data-t="lblSelectStation">Select Station / Stylist</label>
+              <select id="fStylistSelect"></select>
+            </div>
+            <div>
+              <label data-t="lblStationStatus">Station Status</label>
+              <select id="fStylistStatus">
+                <option value="Available">Available</option>
+                <option value="Busy">Busy</option>
+                <option value="On_Break">On Break</option>
+                <option value="Off_Duty">Off Duty</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <button id="btnCallNext" class="btn-info" style="padding:10px 18px;" data-t="btnCallNext">
+              Call Next Client
+            </button>
+          </div>
+          <div id="floorWaBox"></div>
+        </div>
+
+        <div class="card">
+          <h3 data-t="todayQueueTitle">Today's Client Queue</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Ticket</th><th>Client</th><th>Services</th><th>Est. Bill</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="floorQueueTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- POS & PAYMENTS -->
+      <div id="secPos" class="hidden">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <h3 style="margin:0;" data-t="posLedgerTitle">Today's POS Transactions</h3>
+            <button class="btn-success" data-action="open-pos" data-t="btnNewCheckout">+ New Checkout</button>
+          </div>
+          <div class="table-wrap" style="margin-top:10px;">
+            <table>
+              <thead>
+                <tr><th>Payment ID</th><th>Client</th><th>Stylist</th><th>Services</th><th>Tip</th><th>Total Paid</th><th>Method</th><th>Receipt</th></tr>
+              </thead>
+              <tbody id="posPaymentsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- OWNER ANALYTICS & EXPENSES -->
+      <div id="secOwner" class="hidden">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <h3 style="margin:0;" data-t="ownerRepTitle">Revenue, Expenses &amp; Net Profit</h3>
+            <div class="no-print" style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button id="oBtn_today" class="btn-light active-filter" data-period="today">Today</button>
+              <button id="oBtn_week" class="btn-light" data-period="week">7 Days</button>
+              <button id="oBtn_month" class="btn-light" data-period="month">This Month</button>
+              <button id="oBtn_all" class="btn-light" data-period="all">All Time</button>
+              <button id="btnPrintOwner" class="btn-primary">Print / PDF</button>
+            </div>
+          </div>
+          <div class="grid-4" id="ownerStatsGrid"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Stylist</th><th>Clients</th><th>Service Sales</th><th>Product Sales</th><th>Comm %</th><th>Commission</th><th>Tips</th><th>Total Payout</th></tr>
+              </thead>
+              <tbody id="stylistCommTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card no-print">
+          <h3>Record Shop Expense (Rent / Salary / Supplies)</h3>
+          <form id="expenseForm" class="grid-4" style="align-items:end;">
+            <div>
+              <label>Category</label>
+              <select id="expCat">
+                <option value="Supplies">Salon Supplies</option>
+                <option value="Rent">Shop Rent</option>
+                <option value="Utilities">Electricity / Internet</option>
+                <option value="Salary">Staff Salary</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div><label>Description</label><input type="text" id="expDesc" placeholder="e.g. Hair wax & blades" required></div>
+            <div><label>Amount</label><input type="number" id="expAmt" min="1" required></div>
+            <div><button type="submit" class="btn-danger" style="width:100%; padding:9px;">Save Expense</button></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- POS CHECKOUT MODAL -->
+<div id="posModal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:8px;">
+      <h3 style="margin:0;" data-t="posModalTitle">POS Checkout &amp; Loyalty</h3>
+      <button id="btnClosePos" class="btn-light" style="padding:4px 10px;">✕</button>
+    </div>
+    <div id="posFormBody">
+      <div class="grid-3">
+        <div><label>Booking ID</label><input type="text" id="mBookingId" placeholder="Optional"></div>
+        <div><label>Phone (Auto-checks Loyalty) *</label><input type="tel" id="mPhone" required></div>
+        <div><label>Client Name *</label><input type="text" id="mClientName" required></div>
+      </div>
+      <div id="loyaltyBannerBox"></div>
+
+      <div class="grid-2" style="gap:10px;">
+        <div><label>Email (Optional — sends receipt)</label><input type="email" id="mEmail"></div>
+        <div><label>Select Stylist *</label><select id="mStylistSelect"></select></div>
+      </div>
+
+      <label>Select Services (Auto-calculates Service Amount)</label>
+      <div id="mServicesGrid" class="service-grid" style="max-height:140px;"></div>
+
+      <div class="grid-2" style="gap:10px;">
+        <div><label>Service Amount</label><input type="number" id="mServiceAmt" min="0" value="0"></div>
+        <div><label>Retail Product / Extra</label><input type="number" id="mProductExtra" min="0" value="0"></div>
+      </div>
+      <div class="grid-3">
+        <div><label>Discount</label><input type="number" id="mDiscount" min="0" value="0"></div>
+        <div><label>Stylist Tip</label><input type="number" id="mTipAmt" min="0" value="0"></div>
+        <div>
+          <label>Payment Method (Record)</label>
+          <select id="mPayMethod"></select>
+        </div>
+      </div>
+      <div class="summary-strip" style="margin-top:12px; font-size:16px;">
+        <span>Total Payable:</span>
+        <span id="mGrandTotal">$0</span>
+      </div>
+      <button id="btnSubmitPos" class="btn-success" style="width:100%; margin-top:12px; padding:11px;">
+        Save Payment &amp; Print Receipt
+      </button>
+    </div>
+    <div id="posReceiptBody" class="hidden"></div>
+  </div>
+</div>
+
+<div id="printArea" class="hidden"></div>
+<div id="toast" class="toast"></div>
+
+<script>
+  const SALON_CONFIG = {
+    SHOP_NAME: "LUXE CUTS & STUDIO",
+    SCRIPT_URL: "https://script.google.com/macros/s/AKfycbw4LCbM6Ix-xemdjgtPdaSQpqKCkZtt3a2gBP2aGXOUJfX9HiGkIW6AfUH3GImSn9s_Zg/exec",
+    CURRENCY: "$",
+    DEFAULT_LANG: "EN",
+    PAYMENT_METHODS: ["Card", "Cash", "Apple Pay", "Zelle / Venmo", "bKash / Nagad"]
+  };
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const dynamicShop = urlParams.get('shop') || urlParams.get('name');
+  if (dynamicShop) {
+    SALON_CONFIG.SHOP_NAME = dynamicShop;
+    document.title = dynamicShop + " — Booking & POS";
+  }
+
+  const STATUS_LABELS = {
+    EN: {
+      Available: "Available", Busy: "Busy", On_Break: "On Break", Off_Duty: "Off Duty",
+      Waiting: "In Queue", In_Chair: "In Chair", Completed: "Completed", Cancelled: "Cancelled", No_Show: "No Show"
+    },
+    BN: {
+      Available: "ফ্রি আছেন", Busy: "ব্যস্ত (চেয়ারে)", On_Break: "বিরতিতে", Off_Duty: "ছুটিতে",
+      Waiting: "অপেক্ষায়", In_Chair: "চেয়ারে আছেন", Completed: "সম্পন্ন", Cancelled: "বাতিল", No_Show: "আসেননি"
+    }
+  };
+
+  const I18N = {
+    EN: {
+      sub: "Barbershop, Salon & Beauty Booking Desk",
+      navBook: "Book & Track", navStaff: "Staff Portal", navRefresh: "Refresh",
+      bookTitle: "Book Your Appointment", lblStylist: "Select Stylist / Barber",
+      lblServices: "Choose Services", lblName: "Your Full Name *", lblPhone: "Phone / WhatsApp *",
+      lblEmail: "Email (Optional — for instant receipt)", btnConfirmBook: "Confirm Booking & Get Ticket",
+      trackTitle: "Live Queue & Ticket Tracker", trackHint: "Enter your full 10-11 digit phone number or Booking ID.",
+      btnCheck: "Check", liveChairsTitle: "Live Stylist Stations", autoSyncHint: "Auto-refreshes when tab is active",
+      staffLoginTitle: "Staff & Owner Login", staffPinHint: "Enter your assigned PIN.", btnLogin: "Login",
+      tabFloor: "Floor & Queue", tabPos: "POS & Payments", tabOwner: "Owner Analytics", btnLogout: "Logout",
+      floorCtrlTitle: "Station Queue Control", btnWalkinPos: "+ Walk-in Checkout (POS)",
+      lblSelectStation: "Select Station / Stylist", lblStationStatus: "Station Status",
+      btnCallNext: "Call Next Client", todayQueueTitle: "Today's Client Queue",
+      posLedgerTitle: "Today's POS Transactions", btnNewCheckout: "+ New Checkout",
+      ownerRepTitle: "Revenue, Expenses & Net Profit", posModalTitle: "POS Checkout & Loyalty"
+    },
+    BN: {
+      sub: "সেলুন, বারবারশপ ও বিউটি স্টুডিও বুকিং ডেস্ক",
+      navBook: "বুকিং ও সিরিয়াল", navStaff: "স্টাফ প্যানেল", navRefresh: "রিফ্রেশ",
+      bookTitle: "অ্যাপয়েন্টমেন্ট / সিরিয়াল নিন", lblStylist: "স্টাইলিস্ট / বারবার নির্বাচন করুন",
+      lblServices: "সার্ভিস বেছে নিন", lblName: "আপনার নাম *", lblPhone: "মোবাইল নম্বর *",
+      lblEmail: "ইমেইল (ঐচ্ছিক — রিসিপ্টের জন্য)", btnConfirmBook: "বুকিং নিশ্চিত করুন",
+      trackTitle: "লাইভ সিরিয়াল ট্র্যাকার", trackHint: "আপনার পুরো মোবাইল নম্বর অথবা বুকিং আইডি দিন।",
+      btnCheck: "দেখুন", liveChairsTitle: "লাইভ স্টেশন স্ট্যাটাস", autoSyncHint: "ট্যাব চালু থাকলে স্বয়ংক্রিয় আপডেট হয়",
+      staffLoginTitle: "স্টাফ ও মালিক লগইন", staffPinHint: "আপনার নির্ধারিত পিন দিন।", btnLogin: "লগইন",
+      tabFloor: "ফ্লোর ও সিরিয়াল", tabPos: "ক্যাশ ও পেমেন্ট (POS)", tabOwner: "মালিক রিপোর্ট", btnLogout: "লগআউট",
+      floorCtrlTitle: "স্টেশন সিরিয়াল কন্ট্রোল", btnWalkinPos: "+ সরাসরি বিল (POS)",
+      lblSelectStation: "স্টেশন / স্টাইলিস্ট", lblStationStatus: "বর্তমান অবস্থা",
+      btnCallNext: "পরের ক্লায়েন্ট ডাকুন", todayQueueTitle: "আজকের ক্লায়েন্ট সিরিয়াল",
+      posLedgerTitle: "আজকের পেমেন্ট তালিকা", btnNewCheckout: "+ নতুন বিল",
+      ownerRepTitle: "আয়, খরচ ও নিট মুনাফা রিপোর্ট", posModalTitle: "বিল ও পেমেন্ট গ্রহণ"
+    }
+  };
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const cur = () => SALON_CONFIG.CURRENCY;
+  let LANG = SALON_CONFIG.DEFAULT_LANG;
+  let STATE = { stylists: [], services: [], todayAppointments: [], todayPayments: [] };
+  let USER = null, TOKEN = null;
+
+  function labelStatus(st) {
+    return (STATUS_LABELS[LANG] && STATUS_LABELS[LANG][st]) || st;
+  }
+
+  function applyLanguage() {
+    const dict = I18N[LANG];
+    document.getElementById('shopTitle').textContent = SALON_CONFIG.SHOP_NAME;
+    document.getElementById('langToggleBtn').textContent = LANG === 'EN' ? '🌐 EN' : '🇧🇩 বাংলা';
+    document.getElementById('shopSub').textContent = dict.sub;
+    document.querySelectorAll('[data-t]').forEach(el => {
+      const k = el.getAttribute('data-t');
+      if (dict[k]) el.textContent = dict[k];
+    });
+    const mSel = document.getElementById('mPayMethod');
+    if (mSel) mSel.innerHTML = SALON_CONFIG.PAYMENT_METHODS.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+    onClientServiceToggle();
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.style.display = 'block';
+    clearTimeout(window._tt);
+    window._tt = setTimeout(() => t.style.display = 'none', 3000);
+  }
+
+  async function apiGet(params) {
+    const u = new URL(SALON_CONFIG.SCRIPT_URL);
+    Object.keys(params).forEach(k => u.searchParams.append(k, params[k]));
+    return await (await fetch(u.toString())).json();
+  }
+
+  async function apiPost(body) {
+    if (TOKEN) body.token = TOKEN;
+    const res = await (await fetch(SALON_CONFIG.SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body)
+    })).json();
+    if (res.authError) { handleLogout(); showToast(res.message); }
+    return res;
+  }
+
+  function switchMode(m) {
+    document.getElementById('clientView').classList.toggle('hidden', m !== 'client');
+    document.getElementById('staffView').classList.toggle('hidden', m !== 'staff');
+    document.getElementById('navClient').classList.toggle('active', m === 'client');
+    document.getElementById('navStaff').classList.toggle('active', m === 'staff');
+  }
+
+  async function refreshAll(manual = false) {
+    if (!manual && document.hidden) return;
+    try {
+      if (USER && TOKEN) {
+        const res = await apiPost({ action: 'getStaffData' });
+        if (res.success) { STATE = res; renderAll(); }
+      } else {
+        const res = await apiGet({ action: 'getPublicData' });
+        if (res.success) { STATE.stylists = res.stylists; STATE.services = res.services; renderAll(); }
+      }
+      if (manual) showToast('Updated');
+    } catch (e) { if (manual) showToast('Connection error'); }
+  }
+
+  function renderAll() {
+    const activeStylists = STATE.stylists.filter(s => s.Status !== 'Off_Duty');
+    const cSel = document.getElementById('cStylist');
+    const prevC = cSel.value;
+    cSel.innerHTML = activeStylists.map(s =>
+      `<option value="${esc(s.Stylist_ID)}">${esc(s.Name)} (${esc(s.Chair_No)}) [${esc(labelStatus(s.Status))}]</option>`
+    ).join('');
+    if (prevC) cSel.value = prevC;
+
+    const allOpts = STATE.stylists.map(s =>
+      `<option value="${esc(s.Stylist_ID)}">${esc(s.Name)} (${esc(s.Chair_No)})</option>`
+    ).join('');
+    ['fStylistSelect', 'mStylistSelect'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const p = el.value;
+      el.innerHTML = allOpts;
+      if (p) el.value = p;
+    });
+
+    const checkedIds = new Set(Array.from(document.querySelectorAll('#cServicesGrid input:checked')).map(c => c.value));
+    document.getElementById('cServicesGrid').innerHTML = STATE.services.map(s => `
+      <label class="srv-item">
+        <input type="checkbox" value="${esc(s.Service_ID)}" ${checkedIds.has(String(s.Service_ID)) ? 'checked' : ''} data-price="${Number(s.Price||0)}" data-dur="${Number(s.Duration_Min||30)}">
+        <div>
+          <strong>${esc(s.Service_Name)}</strong><br>
+          <span class="hint">${cur()}${esc(s.Price)} • ${esc(s.Duration_Min)} min</span>
+        </div>
+      </label>
+    `).join('');
+    onClientServiceToggle();
+
+    document.getElementById('liveStylistsBoard').innerHTML = STATE.stylists.map(s => {
+      const badgeCls = s.Status === 'Available' ? 'b-avail' : (s.Status === 'Busy' ? 'b-busy' : (s.Status === 'Off_Duty' ? 'b-off' : 'b-break'));
+      return `
+        <div class="doc-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div><strong>${esc(s.Name)}</strong><br><span class="hint">${esc(s.Specialty)} • ${esc(s.Chair_No)}</span></div>
+            <span class="badge ${badgeCls}">${esc(labelStatus(s.Status))}</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:10px;">
+            <div><div class="stat-lbl">Current Ticket</div><div class="ticket-big">#${esc(s.Current_Ticket || 0)}</div></div>
+            <div style="text-align:right;"><div class="stat-lbl">In Queue</div><div style="font-weight:700;">${esc(s.Waiting_Count || 0)} (~${esc(s.Est_Wait_Min || 0)}m)</div></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    if (USER) { renderFloorTable(); renderPosTable(); }
+  }
+
+  function onClientServiceToggle() {
+    const checks = document.querySelectorAll('#cServicesGrid input:checked');
+    let dur = 0, price = 0;
+    checks.forEach(c => { dur += Number(c.dataset.dur); price += Number(c.dataset.price); });
+    document.getElementById('cEstTime').textContent = `Duration: ${dur} min`;
+    document.getElementById('cEstPrice').textContent = `Est. Total: ${cur()}${price}`;
+  }
+
+  async function handleClientBooking(e) {
+    e.preventDefault();
+    const checks = document.querySelectorAll('#cServicesGrid input:checked');
+    if (!checks.length) { showToast('Select at least one service'); return; }
+    const serviceIds = Array.from(checks).map(c => c.value);
+
+    const btn = document.getElementById('btnClientBook');
+    btn.disabled = true;
+    try {
+      const res = await apiPost({
+        action: 'createBooking',
+        payload: {
+          stylistId: document.getElementById('cStylist').value,
+          clientName: document.getElementById('cName').value.trim(),
+          phone: document.getElementById('cPhone').value.trim(),
+          email: document.getElementById('cEmail').value.trim(),
+          serviceIds
+        }
+      });
+      if (!res.success) { showToast(res.message); return; }
+      document.getElementById('bookingResult').innerHTML = `
+        <div class="wa-box">
+          <strong>Booking Confirmed! Ticket #${esc(res.queueNo)}</strong> (${esc(res.bookingId)})<br>
+          Stylist: ${esc(res.stylistName)} | Est. Bill: ${cur()}${esc(res.estimatedBill)}<br>
+          <a href="${esc(res.waLink)}" target="_blank" rel="noopener" style="display:inline-block; margin-top:6px; background:#15803d; color:#fff; padding:6px 12px; border-radius:6px; text-decoration:none; font-size:12px;">Send to WhatsApp</a>
+        </div>
+      `;
+      e.target.reset();
+      onClientServiceToggle();
+      refreshAll(false);
+    } finally { btn.disabled = false; }
+  }
+
+  async function handleTrack() {
+    const q = document.getElementById('trackInput').value.trim();
+    if (!q) return;
+    const res = await apiGet({ action: 'trackBooking', query: q });
+    const box = document.getElementById('trackResult');
+    if (!res.success) {
+      box.innerHTML = `<p class="hint" style="color:var(--danger);">${esc(res.message)}</p>`;
+      return;
+    }
+    if (!res.bookings || !res.bookings.length) {
+      box.innerHTML = '<p class="hint">No active booking found for today.</p>';
+      return;
+    }
+    box.innerHTML = res.bookings.map(b => `
+      <div class="doc-card" style="margin-bottom:8px;">
+        <strong>${esc(b.Client_Name)}</strong> (${esc(b.Booking_ID)}) — ${esc(b.Stylist_Name)} (${esc(b.Chair_No)})<br>
+        Ticket: <b>#${esc(b.Queue_No)}</b> | Now Serving: <b>#${esc(b.Current_Ticket)}</b> | Status: <b>${esc(labelStatus(b.Status))}</b><br>
+        ${b.Status === 'Waiting' ? `<span style="color:var(--accent); font-weight:700;">${esc(b.Clients_Ahead)} ahead (~${esc(b.Est_Wait_Min)} min wait)</span>` : ''}
+      </div>
+    `).join('');
+  }
+
+  async function handleLogin() {
+    const pin = document.getElementById('staffPin').value.trim();
+    if (!pin) return;
+    const btn = document.getElementById('btnLogin');
+    btn.disabled = true;
+    try {
+      const res = await apiPost({ action: 'loginWithPin', pin });
+      if (!res.success) { showToast(res.message); return; }
+      USER = res.user; TOKEN = res.token;
+      document.getElementById('loginBox').classList.add('hidden');
+      document.getElementById('staffWorkspace').classList.remove('hidden');
+      document.getElementById('staffUserInfo').textContent = `${USER.name} (${USER.role})`;
+      document.getElementById('tabOwner').classList.toggle('hidden', USER.role !== 'Owner');
+      showTab(USER.role === 'Owner' ? 'owner' : 'floor');
+      await refreshAll(false);
+      if (USER.role === 'Owner') loadOwnerReport('today');
+    } finally { btn.disabled = false; }
+  }
+
+  function handleLogout() {
+    USER = null; TOKEN = null;
+    document.getElementById('staffWorkspace').classList.add('hidden');
+    document.getElementById('loginBox').classList.remove('hidden');
+    refreshAll(false);
+  }
+
+  function showTab(t) {
+    ['secFloor', 'secPos', 'secOwner'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    document.getElementById({ floor: 'secFloor', pos: 'secPos', owner: 'secOwner' }[t]).classList.remove('hidden');
+  }
+
+  function renderFloorTable() {
+    const styId = document.getElementById('fStylistSelect').value;
+    const list = (STATE.todayAppointments || [])
+      .filter(a => String(a.Stylist_ID) === String(styId))
+      .sort((a, b) => Number(a.Queue_No) - Number(b.Queue_No));
+
+    document.getElementById('floorQueueTable').innerHTML = list.map(a => `
+      <tr>
+        <td><b>#${esc(a.Queue_No)}</b></td>
+        <td><strong>${esc(a.Client_Name)}</strong><br><span class="hint">${esc(a.Phone)} (${esc(a.Booking_ID)})</span></td>
+        <td>${esc(a.Services_Selected)}</td>
+        <td>${cur()}${esc(a.Estimated_Bill)} (${esc(a.Payment_Status)})</td>
+        <td><b>${esc(labelStatus(a.Status))}</b></td>
+        <td style="display:flex; gap:5px; flex-wrap:wrap;">
+          ${a.Status === 'Waiting' ? `<button class="btn-info" style="padding:4px 8px; font-size:11px;" data-action="status" data-id="${esc(a.Booking_ID)}" data-status="In_Chair">Seat</button>` : ''}
+          ${a.Status === 'Waiting' ? `<button class="btn-light" style="padding:4px 8px; font-size:11px;" data-action="status" data-id="${esc(a.Booking_ID)}" data-status="No_Show">No Show</button>` : ''}
+          ${a.Status !== 'Completed' && a.Status !== 'Cancelled' ? `<button class="btn-danger" style="padding:4px 8px; font-size:11px;" data-action="status" data-id="${esc(a.Booking_ID)}" data-status="Cancelled">Cancel</button>` : ''}
+          ${a.Payment_Status !== 'Paid' && a.Status !== 'Cancelled' ? `<button class="btn-success" style="padding:4px 8px; font-size:11px;" data-action="open-pos" data-id="${esc(a.Booking_ID)}">Checkout</button>` : ''}
+        </td>
+      </tr>
+    `).join('') || '<tr><td colspan="6">No appointments for this station today.</td></tr>';
+  }
+
+  function renderPosTable() {
+    document.getElementById('posPaymentsTable').innerHTML = (STATE.todayPayments || []).map((p, idx) => `
+      <tr>
+        <td><b>${esc(p.Payment_ID)}</b></td>
+        <td>${esc(p.Client_Name)}<br><span class="hint">${esc(p.Phone)}</span></td>
+        <td>${esc(p.Stylist_Name)}</td>
+        <td>${esc(p.Services_Billed)}</td>
+        <td>${cur()}${esc(p.Tip_Amount || 0)}</td>
+        <td><b>${cur()}${esc(p.Total_Paid)}</b></td>
+        <td>${esc(p.Payment_Method)}</td>
+        <td><button class="btn-light" style="padding:4px 8px; font-size:11px;" data-action="reprint" data-idx="${idx}">Receipt</button></td>
+      </tr>
+    `).join('') || '<tr><td colspan="8">No payments recorded today.</td></tr>';
+  }
+
+  function openPosModal(bookingId) {
+    const apt = bookingId ? (STATE.todayAppointments || []).find(a => String(a.Booking_ID) === String(bookingId)) : null;
+
+    document.getElementById('mServicesGrid').innerHTML = STATE.services.map(s => `
+      <label class="srv-item">
+        <input type="checkbox" data-name="${esc(s.Service_Name)}" data-price="${Number(s.Price||0)}">
+        <span>${esc(s.Service_Name)} (<b>${cur()}${esc(s.Price)}</b>)</span>
+      </label>
+    `).join('');
+
+    document.getElementById('loyaltyBannerBox').innerHTML = '';
+
+    if (apt) {
+      document.getElementById('mBookingId').value = apt.Booking_ID;
+      document.getElementById('mClientName').value = apt.Client_Name;
+      document.getElementById('mPhone').value = apt.Phone;
+      document.getElementById('mEmail').value = apt.Email || '';
+      document.getElementById('mStylistSelect').value = apt.Stylist_ID;
+      document.getElementById('mServiceAmt').value = apt.Estimated_Bill || 0;
+
+      const selNames = String(apt.Services_Selected || '').split(',').map(x => x.trim());
+      document.querySelectorAll('#mServicesGrid input').forEach(ch => {
+        if (selNames.includes(ch.dataset.name)) ch.checked = true;
+      });
+      checkClientLoyalty(apt.Phone);
+    } else {
+      ['mBookingId','mClientName','mPhone','mEmail'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('mServiceAmt').value = 0;
+    }
+
+    document.getElementById('mProductExtra').value = 0;
+    document.getElementById('mDiscount').value = 0;
+    document.getElementById('mTipAmt').value = 0;
+    recalcPosTotal();
+    document.getElementById('posFormBody').classList.remove('hidden');
+    document.getElementById('posReceiptBody').classList.add('hidden');
+    document.getElementById('posModal').classList.remove('hidden');
+  }
+
+  async function checkClientLoyalty(phone) {
+    const clean = String(phone || '').replace(/[^0-9]/g, '');
+    if (clean.length < 8) return;
+    const res = await apiPost({ action: 'lookupClientProfile', phone: clean });
+    if (!res.success) return;
+    if (res.clientName && !document.getElementById('mClientName').value) {
+      document.getElementById('mClientName').value = res.clientName;
+    }
+    if (res.email && !document.getElementById('mEmail').value) {
+      document.getElementById('mEmail').value = res.email;
+    }
+    const banner = document.getElementById('loyaltyBannerBox');
+    if (res.visitCount > 0) {
+      banner.innerHTML = `<div class="loyalty-banner">Returning Client: ${res.visitCount} previous visits (Spent: ${cur()}${res.totalSpent}) ${res.isLoyaltyEligible ? '🎉 Eligible for 5th-Visit Loyalty Discount!' : ''}</div>`;
+    } else {
+      banner.innerHTML = '';
+    }
+  }
+
+  function recalcPosTotal() {
+    const srv = Math.max(0, Number(document.getElementById('mServiceAmt').value || 0));
+    const prod = Math.max(0, Number(document.getElementById('mProductExtra').value || 0));
+    const disc = Math.max(0, Number(document.getElementById('mDiscount').value || 0));
+    const tip = Math.max(0, Number(document.getElementById('mTipAmt').value || 0));
+    const total = Math.max(0, (srv + prod - disc) + tip);
+    document.getElementById('mGrandTotal').textContent = `${cur()}${total}`;
+  }
+
+  function buildReceiptHtml(r) {
+    return `
+      <div id="salonReceiptBox" class="receipt-sheet">
+        <div style="text-align:center; border-bottom:1px solid #cbd5e1; padding-bottom:8px; margin-bottom:8px;">
+          <strong style="font-size:16px;">${esc(SALON_CONFIG.SHOP_NAME)}</strong><br>
+          <span class="hint">Official Payment Receipt</span>
+        </div>
+        <div style="font-size:12.5px; margin-bottom:8px;">
+          <b>Receipt:</b> ${esc(r.paymentId)} | <b>Date:</b> ${esc(r.date)}<br>
+          <b>Client:</b> ${esc(r.clientName)} (${esc(r.phone)}) ${r.email ? '• ' + esc(r.email) : ''}<br>
+          <b>Stylist:</b> ${esc(r.stylistName)} | <b>Method:</b> ${esc(r.paymentMethod)}
+        </div>
+        <table>
+          <tr><td>Services (${esc(r.servicesBilled)})</td><td style="text-align:right;">${cur()}${esc(r.serviceAmount)}</td></tr>
+          ${Number(r.productExtra) > 0 ? `<tr><td>Retail / Extra</td><td style="text-align:right;">${cur()}${esc(r.productExtra)}</td></tr>` : ''}
+          ${Number(r.discount) > 0 ? `<tr><td>Discount</td><td style="text-align:right;">-${cur()}${esc(r.discount)}</td></tr>` : ''}
+          ${Number(r.tipAmount) > 0 ? `<tr><td>Stylist Tip</td><td style="text-align:right;">${cur()}${esc(r.tipAmount)}</td></tr>` : ''}
+          <tr style="font-weight:700; border-top:1.5px solid #94a3b8;"><td>Total Paid</td><td style="text-align:right;">${cur()}${esc(r.totalPaid)}</td></tr>
+        </table>
+      </div>
+      <div class="no-print" style="display:flex; gap:8px; margin-top:12px;">
+        <button id="btnPrintRec" class="btn-primary" style="flex:1;">Print / Save PDF</button>
+        <button id="btnDoneRec" class="btn-light">Done</button>
+      </div>
+    `;
+  }
+
+  async function submitPosPayment() {
+    const clientName = document.getElementById('mClientName').value.trim();
+    const phone = document.getElementById('mPhone').value.trim();
+    if (!clientName || !phone) { showToast('Client name & phone required'); return; }
+
+    const checkedNames = Array.from(document.querySelectorAll('#mServicesGrid input:checked')).map(c => c.dataset.name);
+    const btn = document.getElementById('btnSubmitPos');
+    btn.disabled = true;
+
+    try {
+      const res = await apiPost({
+        action: 'recordSalonPayment',
+        payload: {
+          bookingId: document.getElementById('mBookingId').value.trim(),
+          clientName, phone,
+          email: document.getElementById('mEmail').value.trim(),
+          stylistId: document.getElementById('mStylistSelect').value,
+          servicesBilled: checkedNames.join(', ') || 'Salon Service',
+          serviceAmount: document.getElementById('mServiceAmt').value,
+          productExtra: document.getElementById('mProductExtra').value,
+          discount: document.getElementById('mDiscount').value,
+          tipAmount: document.getElementById('mTipAmt').value,
+          paymentMethod: document.getElementById('mPayMethod').value
+        }
+      });
+      if (!res.success) { showToast(res.message); return; }
+      showToast(res.message);
+      document.getElementById('posFormBody').classList.add('hidden');
+      const rb = document.getElementById('posReceiptBody');
+      rb.innerHTML = buildReceiptHtml(res.receipt);
+      rb.classList.remove('hidden');
+      refreshAll(false);
+    } finally { btn.disabled = false; }
+  }
+
+  async function loadOwnerReport(period) {
+    ['today','week','month','all'].forEach(p => {
+      const b = document.getElementById('oBtn_' + p);
+      if (b) b.classList.toggle('active-filter', p === period);
+    });
+    const rep = await apiPost({ action: 'getOwnerReport', period });
+    if (!rep.success) return;
+
+    document.getElementById('ownerStatsGrid').innerHTML = `
+      <div class="stat-box"><div class="stat-lbl">Bookings (Done: ${esc(rep.completedBookings)} | No-Show: ${esc(rep.noShowRate)}%)</div><div class="stat-val">${esc(rep.totalBookings)}</div></div>
+      <div class="stat-box"><div class="stat-lbl">Service + Retail Sales</div><div class="stat-val">${cur()}${esc(rep.totalServiceSales + rep.totalProductSales)}</div></div>
+      <div class="stat-box"><div class="stat-lbl">Shop Expenses (Excl. Comm)</div><div class="stat-val" style="color:var(--danger);">${cur()}${esc(rep.totalExpenses)}</div></div>
+      <div class="stat-box"><div class="stat-lbl">Net Shop Profit (After Comm &amp; Exp)</div><div class="stat-val" style="color:var(--success);">${cur()}${esc(rep.netShopProfit)}</div></div>
+    `;
+
+    document.getElementById('stylistCommTable').innerHTML = rep.stylistBreakdown.map(s => `
+      <tr>
+        <td><b>${esc(s.name)}</b></td>
+        <td>${esc(s.clientsCount)}</td>
+        <td>${cur()}${esc(s.serviceGross)}</td>
+        <td>${cur()}${esc(s.productGross)}</td>
+        <td>${esc(s.commissionPct)}%</td>
+        <td>${cur()}${esc(s.commissionEarned)}</td>
+        <td>${cur()}${esc(s.tipsEarned)}</td>
+        <td><b>${cur()}${esc(s.totalPayout)}</b></td>
+      </tr>
+    `).join('');
+  }
+
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+
+    if (btn.id === 'langToggleBtn') {
+      LANG = LANG === 'EN' ? 'BN' : 'EN';
+      applyLanguage(); renderAll();
+    } else if (btn.id === 'navClient') switchMode('client');
+    else if (btn.id === 'navStaff') switchMode('staff');
+    else if (btn.id === 'navRefresh') refreshAll(true);
+    else if (btn.id === 'btnTrack') handleTrack();
+    else if (btn.id === 'btnLogin') handleLogin();
+    else if (btn.id === 'btnLogout') handleLogout();
+    else if (btn.id === 'tabFloor') showTab('floor');
+    else if (btn.id === 'tabPos') showTab('pos');
+    else if (btn.id === 'tabOwner') showTab('owner');
+    else if (btn.id === 'btnClosePos' || btn.id === 'btnDoneRec') document.getElementById('posModal').classList.add('hidden');
+    else if (btn.id === 'btnSubmitPos') submitPosPayment();
+    else if (btn.id === 'btnPrintRec') {
+      const pa = document.getElementById('printArea');
+      pa.innerHTML = document.getElementById('salonReceiptBox').innerHTML;
+      pa.classList.remove('hidden'); window.print(); pa.classList.add('hidden');
+    } else if (btn.id === 'btnPrintOwner') {
+      const pa = document.getElementById('printArea');
+      pa.innerHTML = document.getElementById('secOwner').innerHTML;
+      pa.classList.remove('hidden'); window.print(); pa.classList.add('hidden');
+    } else if (btn.id === 'btnCallNext') {
+      const stylistId = document.getElementById('fStylistSelect').value;
+      const res = await apiPost({ action: 'callNextClient', stylistId });
+      showToast(res.message);
+      if (res.waLink) {
+        document.getElementById('floorWaBox').innerHTML = `<div class="wa-box">${esc(res.message)} — <a href="${esc(res.waLink)}" target="_blank" rel="noopener">Notify on WhatsApp</a></div>`;
+      }
+      refreshAll(false);
+    } else if (btn.dataset.action === 'open-pos') {
+      openPosModal(btn.dataset.id || null);
+    } else if (btn.dataset.action === 'status') {
+      const res = await apiPost({ action: 'updateBookingStatus', bookingId: btn.dataset.id, status: btn.dataset.status });
+      showToast(res.message);
+      refreshAll(false);
+    } else if (btn.dataset.action === 'reprint') {
+      const p = STATE.todayPayments[Number(btn.dataset.idx)];
+      if (!p) return;
+      document.getElementById('posFormBody').classList.add('hidden');
+      const rb = document.getElementById('posReceiptBody');
+      rb.innerHTML = buildReceiptHtml({
+        paymentId: p.Payment_ID, date: p.Timestamp || p.Date, clientName: p.Client_Name,
+        phone: p.Phone, email: p.Email, stylistName: p.Stylist_Name,
+        servicesBilled: p.Services_Billed, serviceAmount: p.Service_Amount,
+        productExtra: p.Product_Extra, discount: p.Discount, tipAmount: p.Tip_Amount,
+        totalPaid: p.Total_Paid, paymentMethod: p.Payment_Method
+      });
+      rb.classList.remove('hidden');
+      document.getElementById('posModal').classList.remove('hidden');
+    } else if (btn.dataset.period) {
+      loadOwnerReport(btn.dataset.period);
+    }
+  });
+
+  document.getElementById('clientBookForm').addEventListener('submit', handleClientBooking);
+  document.getElementById('cServicesGrid').addEventListener('change', onClientServiceToggle);
+  document.getElementById('fStylistSelect').addEventListener('change', renderFloorTable);
+  document.getElementById('fStylistStatus').addEventListener('change', async (e) => {
+    const stylistId = document.getElementById('fStylistSelect').value;
+    const res = await apiPost({ action: 'updateStylistStatus', stylistId, status: e.target.value });
+    showToast(res.message);
+    refreshAll(false);
+  });
+
+  document.getElementById('mServicesGrid').addEventListener('change', () => {
+    let sum = 0;
+    document.querySelectorAll('#mServicesGrid input:checked').forEach(c => sum += Number(c.dataset.price || 0));
+    document.getElementById('mServiceAmt').value = sum;
+    recalcPosTotal();
+  });
+
+  ['mServiceAmt', 'mProductExtra', 'mDiscount', 'mTipAmt'].forEach(id => {
+    document.getElementById(id).addEventListener('input', recalcPosTotal);
+  });
+
+  document.getElementById('mPhone').addEventListener('blur', (e) => checkClientLoyalty(e.target.value));
+
+  document.getElementById('expenseForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const res = await apiPost({
+      action: 'recordExpense',
+      payload: {
+        category: document.getElementById('expCat').value,
+        description: document.getElementById('expDesc').value.trim(),
+        amount: document.getElementById('expAmt').value
+      }
+    });
+    showToast(res.message);
+    if (res.success) { e.target.reset(); loadOwnerReport('today'); }
+  });
+
+  window.onload = () => {
+    applyLanguage();
+    refreshAll(false);
+    setInterval(() => refreshAll(false), 20000);
+  };
+</script>
+</body>
+</html>
